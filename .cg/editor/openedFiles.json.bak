@@ -1,0 +1,21 @@
+{
+  "allFiles": [
+    {
+      "file": "/storage/emulated/0/CodeOnTheGoProjects/Lightning-Browser-main/app/src/main/res/layout/dialog_auth_request.xml",
+      "selection": {
+        "end": {
+          "column": 0,
+          "index": 0,
+          "line": 0
+        },
+        "start": {
+          "column": 0,
+          "index": 0,
+          "line": 0
+        }
+      }
+    }
+  ],
+  "projectPath": "/storage/emulated/0/CodeOnTheGoProjects/Lightning-Browser-main",
+  "selectedFile": "/storage/emulated/0/CodeOnTheGoProjects/Lightning-Browser-main/app/src/main/res/layout/dialog_auth_request.xml"
+}

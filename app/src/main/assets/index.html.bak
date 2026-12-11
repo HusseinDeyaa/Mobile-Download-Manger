@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mobile Download Manager</title>
+<style>
+:root{--idm-bg:#f0f2f5;--idm-window-bg:#ffffff;--idm-surface:#f8f9fa;--idm-surface-alt:#f1f5f9;--idm-border:#cbd5e1;--idm-border-strong:#94a3b8;--idm-text:#1e293b;--idm-text-muted:#64748b;--idm-primary:#1d4ed8;--idm-success:#15803d;--idm-warning:#b45309;--idm-danger:#b91c1c;--idm-title-grad:linear-gradient(180deg,#1e3a8a,#172554);--idm-menubar-bg:#eceff1;--idm-toolbar-bg:#e2e8f0;--idm-toolbar-border:#cbd5e1;--idm-table-row-selected:#bae6fd;--idm-sidebar-bg:#f8fafc;--idm-statusbar-bg:#e2e8f0;--idm-segment-bg:#e2e8f0;--idm-classic-bg:#f0f0f0;--idm-classic-input:#ffffff;--idm-classic-border:#a0a0a0;--shadow-sm:0 1px 2px rgba(0,0,0,0.06);--shadow-lg:0 10px 25px -3px rgba(0,0,0,0.28);--radius-sm:6px;--radius-md:10px;--font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Cairo","Tahoma",sans-serif}
+[data-theme="dark"]{--idm-bg:#0f172a;--idm-window-bg:#1e293b;--idm-surface:#1e293b;--idm-surface-alt:#0f172a;--idm-border:#334155;--idm-border-strong:#475569;--idm-text:#f8fafc;--idm-text-muted:#94a3b8;--idm-primary:#38bdf8;--idm-success:#4ade80;--idm-warning:#facc15;--idm-danger:#f87171;--idm-title-grad:#0f172a;--idm-menubar-bg:#0f172a;--idm-toolbar-bg:#1e293b;--idm-toolbar-border:#334155;--idm-table-row-selected:#0369a1;--idm-sidebar-bg:#0f172a;--idm-statusbar-bg:#0f172a;--idm-segment-bg:#334155;--idm-classic-bg:#1e293b;--idm-classic-input:#0f172a;--idm-classic-border:#475569}
+[data-theme="emerald"]{--idm-bg:#061b14;--idm-window-bg:#0b291e;--idm-surface:#103527;--idm-surface-alt:#061b14;--idm-border:#1e523d;--idm-border-strong:#2a6e53;--idm-text:#ecfdf5;--idm-text-muted:#86efac;--idm-primary:#10b981;--idm-success:#4ade80;--idm-warning:#facc15;--idm-danger:#f87171;--idm-title-grad:linear-gradient(180deg,#065f46,#064e3b);--idm-menubar-bg:#061b14;--idm-toolbar-bg:#0d2f22;--idm-toolbar-border:#1e523d;--idm-table-row-selected:#047857;--idm-sidebar-bg:#061b14;--idm-statusbar-bg:#061b14;--idm-segment-bg:#1e523d;--idm-classic-bg:#0b291e;--idm-classic-input:#061b14;--idm-classic-border:#2a6e53}
+[data-theme="purple"]{--idm-bg:#160d29;--idm-window-bg:#20133a;--idm-surface:#281947;--idm-surface-alt:#160d29;--idm-border:#432b75;--idm-border-strong:#5b3b9e;--idm-text:#f5f3ff;--idm-text-muted:#c4b5fd;--idm-primary:#a855f7;--idm-success:#4ade80;--idm-warning:#facc15;--idm-danger:#f87171;--idm-title-grad:linear-gradient(180deg,#581c87,#3b0764);--idm-menubar-bg:#160d29;--idm-toolbar-bg:#231540;--idm-toolbar-border:#432b75;--idm-table-row-selected:#6d28d9;--idm-sidebar-bg:#160d29;--idm-statusbar-bg:#160d29;--idm-segment-bg:#432b75;--idm-classic-bg:#20133a;--idm-classic-input:#160d29;--idm-classic-border:#5b3b9e}
+[data-theme="amber"]{--idm-bg:#171311;--idm-window-bg:#1f1916;--idm-surface:#261f1c;--idm-surface-alt:#171311;--idm-border:#3d312b;--idm-border-strong:#57453d;--idm-text:#f4ebe4;--idm-text-muted:#c2ada0;--idm-primary:#e8a87c;--idm-success:#4ade80;--idm-warning:#fbbf24;--idm-danger:#f87171;--idm-title-grad:linear-gradient(180deg,#3b281f,#261a14);--idm-menubar-bg:#171311;--idm-toolbar-bg:#221b18;--idm-toolbar-border:#3d312b;--idm-table-row-selected:#5c3a28;--idm-sidebar-bg:#171311;--idm-statusbar-bg:#171311;--idm-segment-bg:#3d312b;--idm-classic-bg:#1f1916;--idm-classic-input:#171311;--idm-classic-border:#57453d}
+[data-theme="crimson"]{--idm-bg:#1f0a0e;--idm-window-bg:#2b1015;--idm-surface:#36151b;--idm-surface-alt:#1f0a0e;--idm-border:#5c222d;--idm-border-strong:#7a2d3c;--idm-text:#fff1f2;--idm-text-muted:#fda4af;--idm-primary:#f43f5e;--idm-success:#4ade80;--idm-warning:#facc15;--idm-danger:#fb7185;--idm-title-grad:linear-gradient(180deg,#881337,#4c0519);--idm-menubar-bg:#1f0a0e;--idm-toolbar-bg:#2e1117;--idm-toolbar-border:#5c222d;--idm-table-row-selected:#9f1239;--idm-sidebar-bg:#1f0a0e;--idm-statusbar-bg:#1f0a0e;--idm-segment-bg:#5c222d;--idm-classic-bg:#2b1015;--idm-classic-input:#1f0a0e;--idm-classic-border:#7a2d3c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;font-family:var(--font-family);background-color:transparent;color:var(--idm-text);overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;font-size:13px;direction:rtl}
+button,.idm-btn,.idm-sm-btn,.idm-tool-btn,.browser-btn,.adm-quick-btn,.adm-icon-mini,.res-dots-btn,.perm-pill-btn,.idm-classic-btn,.idm-win-btn,.res-chip,.bookmark-chip{transition:transform .14s cubic-bezier(.34,1.56,.64,1),opacity .14s,box-shadow .14s,background-color .18s}
+button:active:not(:disabled),.idm-btn:active:not(:disabled),.idm-sm-btn:active:not(:disabled),.idm-tool-btn:active:not(:disabled),.browser-btn:active,.adm-quick-btn:active,.adm-icon-mini:active,.res-dots-btn:active,.perm-pill-btn:active,.idm-classic-btn:active,.idm-win-btn:active,.res-chip:active,.bookmark-chip:active{transform:scale(0.91)}
+.idm-app{display:flex;flex-direction:column;height:100vh;height:100dvh;width:100vw;background-color:var(--idm-window-bg);position:relative;touch-action:pan-x pan-y;background-size:cover;background-position:center;background-repeat:no-repeat;overflow:hidden;padding-bottom:54px}
+.idm-app>*:not(#appBgVideo):not(.fab-wrap){position:relative;z-index:1}
+#appBgVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;pointer-events:none;display:none}
+.idm-app.has-custom-bg .idm-content-view{background-color:transparent!important}
+.idm-app.has-custom-bg .idm-workspace{background-color:rgba(15,23,42,var(--bg-dim,0.45))}
+.idm-app.has-custom-bg .idm-card{background-color:rgba(255,255,255,0.88);backdrop-filter:blur(4px)}
+[data-theme="dark"] .idm-app.has-custom-bg .idm-card,[data-theme="emerald"] .idm-app.has-custom-bg .idm-card,[data-theme="purple"] .idm-app.has-custom-bg .idm-card,[data-theme="amber"] .idm-app.has-custom-bg .idm-card,[data-theme="crimson"] .idm-app.has-custom-bg .idm-card{background-color:rgba(15,23,42,0.82)}
+.idm-app.has-custom-bg .idm-empty-state{color:#fff;text-shadow:0 1px 4px rgba(0,0,0,0.8)}
+.idm-titlebar{display:flex;align-items:center;justify-content:space-between;background:var(--idm-title-grad);color:#fff;height:44px;padding:0 10px;font-size:13px;font-weight:bold;flex-shrink:0}
+.idm-title-content{display:flex;align-items:center;gap:8px;min-width:0}
+.idm-title-content span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idm-logo-icon{width:20px;height:20px;flex-shrink:0}
+.idm-titlebar-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.idm-win-btn{width:30px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.2);color:#fff;cursor:pointer;font-size:13px;flex-shrink:0}
+.idm-menubar{display:flex;align-items:center;background-color:var(--idm-menubar-bg);border-bottom:1px solid var(--idm-border);padding:3px 6px;gap:4px;font-size:12px;flex-shrink:0;overflow-x:auto;white-space:nowrap}
+.idm-menu-item{padding:5px 10px;cursor:pointer;border-radius:var(--radius-sm);color:var(--idm-text);font-weight:500}
+.idm-dropdown-menu{position:fixed;top:78px;right:10px;min-width:205px;background:var(--idm-window-bg);border:1px solid var(--idm-border-strong);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);z-index:1500;display:none;flex-direction:column;padding:4px 0}
+.idm-dropdown-menu.show{display:flex}
+.idm-dropdown-item{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;color:var(--idm-text);cursor:pointer;font-size:12px}
+.idm-dropdown-divider{height:1px;background-color:var(--idm-border);margin:4px 0}
+.idm-toolbar{display:flex;align-items:center;background-color:var(--idm-toolbar-bg);border-bottom:1px solid var(--idm-toolbar-border);padding:6px;gap:4px;overflow-x:auto;flex-shrink:0;-webkit-overflow-scrolling:touch}
+.idm-tool-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:56px;padding:6px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--idm-text);cursor:pointer;gap:4px;flex-shrink:0}
+.idm-tool-btn:disabled{opacity:0.4;cursor:not-allowed}
+.idm-tool-btn.turbo-active{background:linear-gradient(135deg,#f59e0b,#dc2626);color:#fff}
+.idm-tool-btn.turbo-active svg{fill:#fff}
+.idm-tool-icon{width:22px;height:22px;display:flex;align-items:center;justify-content:center}
+.idm-tool-icon svg{width:100%;height:100%}
+.idm-tool-label{font-size:10px;font-weight:600;white-space:nowrap}
+.idm-toolbar-divider{width:1px;height:32px;background-color:var(--idm-border-strong);margin:0 2px;flex-shrink:0}
+.idm-workspace{display:flex;flex:1;overflow:hidden;position:relative}
+.idm-sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);z-index:1800;display:none}
+.idm-sidebar-overlay.active{display:block}
+.idm-sidebar{position:fixed;top:0;bottom:0;right:-290px;width:275px;max-width:84vw;background-color:var(--idm-sidebar-bg);border-left:1px solid var(--idm-border);display:flex;flex-direction:column;transition:right 0.22s ease;overflow-y:auto;overflow-x:hidden!important;touch-action:pan-y;z-index:1900;box-shadow:-4px 0 20px rgba(0,0,0,0.3);padding-bottom:62px}
+.idm-sidebar.mobile-open{right:0}.idm-sidebar>*{flex-shrink:0}
+.idm-sidebar-header{padding:12px 14px;font-weight:bold;font-size:13px;color:#fff;display:flex;align-items:center;justify-content:space-between;background:var(--idm-title-grad)}
+.net-status-banner{padding:8px 12px;font-size:12px;font-weight:700;color:#fff;text-align:center;display:flex;align-items:center;justify-content:center;gap:8px}
+.net-status-banner.online{background-color:#16a34a}.net-status-banner.offline{background-color:#dc2626}
+.idm-switch-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:10px;font-size:12px;font-weight:600;color:var(--idm-text)}
+.idm-switch{position:relative;display:inline-block;width:42px;height:22px;flex-shrink:0}
+.idm-switch input{opacity:0;width:0;height:0}
+.idm-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#94a3b8;transition:.25s;border-radius:22px}
+.idm-slider:before{position:absolute;content:"";height:16px;width:16px;left:3px;bottom:3px;background-color:white;transition:.25s;border-radius:50%}
+.idm-switch input:checked+.idm-slider{background-color:#16a34a}
+.idm-switch input:checked+.idm-slider:before{transform:translateX(20px)}
+.idm-tree{padding:6px 0;list-style:none}
+.idm-tree-item{display:flex;align-items:center;padding:10px 14px;gap:10px;cursor:pointer;font-size:13px;color:var(--idm-text)}
+.idm-tree-item.selected{background-color:var(--idm-table-row-selected);color:var(--idm-primary);font-weight:700}
+.idm-tree-badge{margin-right:auto;background-color:var(--idm-border);color:var(--idm-text);font-size:11px;padding:2px 8px;border-radius:10px;font-weight:600}
+.idm-tree-item.selected .idm-tree-badge{background-color:var(--idm-primary);color:#fff}
+.idm-tree-sub{padding-right:22px}
+.idm-content-view{flex:1;display:flex;flex-direction:column;overflow:hidden;background-color:var(--idm-window-bg);position:relative}
+.idm-filterbar{display:flex;align-items:center;padding:8px 10px;background-color:var(--idm-surface);border-bottom:1px solid var(--idm-border);gap:6px;position:relative;z-index:20}
+.idm-search-box{display:flex;align-items:center;background-color:var(--idm-window-bg);border:1px solid var(--idm-border);border-radius:var(--radius-sm);padding:6px 10px;gap:6px;flex:1}
+.idm-search-box input{border:none;background:transparent;outline:none;font-size:12px;color:var(--idm-text);width:100%;font-family:inherit}
+.search-history-panel{display:none;flex-direction:column;background:var(--idm-window-bg);border-bottom:1px solid var(--idm-border-strong);box-shadow:var(--shadow-lg);max-height:220px;overflow-y:auto;z-index:30}
+.search-history-panel.show{display:flex}
+.search-history-header{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--idm-surface-alt);border-bottom:1px solid var(--idm-border);font-size:11px;font-weight:bold;position:sticky;top:0;z-index:2}
+.clear-all-history-btn{color:var(--idm-danger);background:transparent;border:none;font-size:11px;font-weight:bold;cursor:pointer;padding:2px 6px;font-family:inherit}
+.search-history-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--idm-border);font-size:12px;gap:8px}
+.search-history-word{flex:1;cursor:pointer;display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.delete-history-item-btn{background:rgba(220,38,38,0.12);color:#ef4444;border:none;border-radius:4px;width:24px;height:24px;font-size:12px;font-weight:bold;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.idm-cards-container{display:flex;flex-direction:column;gap:10px;padding:10px 10px 76px;overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.idm-card{background-color:var(--idm-surface);border:1px solid var(--idm-border);border-radius:var(--radius-md);padding:12px;display:flex;flex-direction:column;gap:8px;cursor:pointer;box-shadow:var(--shadow-sm)}
+.idm-card.selected{border-color:var(--idm-primary);box-shadow:0 0 0 2px var(--idm-primary)}
+.idm-card-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.idm-card-title-group{display:flex;align-items:center;gap:8px;overflow:hidden;flex:1}
+.idm-card-title{font-weight:bold;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idm-card-details{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;font-size:11px;color:var(--idm-text-muted)}
+.idm-card-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-top:2px;flex-wrap:wrap}
+.idm-sm-btn{padding:6px 10px;border:1px solid var(--idm-border);border-radius:var(--radius-sm);background:var(--idm-window-bg);color:var(--idm-text);font-size:11px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit}
+.idm-sm-btn:disabled{opacity:0.35;filter:grayscale(0.8);cursor:not-allowed;pointer-events:none}
+.badge-status{display:inline-flex;align-items:center;padding:3px 8px;border-radius:4px;font-size:10px;font-weight:700;flex-shrink:0}
+.badge-downloading{background:#dbeafe;color:#1e40af}.badge-completed{background:#dcfce7;color:#166534}.badge-paused{background:#fef3c7;color:#92400e}.badge-queued{background:#f1f5f9;color:#475569}
+.idm-mini-progress{width:100%;height:18px;background-color:var(--idm-segment-bg);border-radius:4px;overflow:hidden;position:relative;border:1px solid var(--idm-border)}
+.idm-mini-fill{height:100%;background:linear-gradient(90deg,#10b981,#059669);transition:width 0.2s ease}
+.idm-mini-progress.downloading .idm-mini-fill{background:linear-gradient(90deg,#0284c7,#2563eb)}
+.idm-mini-progress.paused .idm-mini-fill{background:#eab308}
+.idm-mini-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:10px;font-weight:bold;color:#0f172a;text-shadow:0 0 3px rgba(255,255,255,0.9);white-space:nowrap}
+.idm-empty-state{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;color:var(--idm-text-muted);text-align:center;gap:12px;flex:1}
+.idm-empty-icon{width:60px;height:60px;opacity:0.4}
+.idm-statusbar{display:none!important}
+.idm-status-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status-indicator{display:inline-block;width:8px;height:8px;border-radius:50%;background-color:#22c55e}
+.turbo-badge{background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-size:9px;padding:2px 6px;border-radius:4px;font-weight:bold}
+.idm-circular-spinner{width:16px;height:16px;border:2.5px solid var(--idm-border);border-top-color:var(--idm-primary);border-radius:50%;display:none;animation:idmSpin 0.75s linear infinite;flex-shrink:0}
+.idm-circular-spinner.active{display:inline-block}
+@keyframes idmSpin{to{transform:rotate(360deg)}}
+
+.fab-backdrop{position:fixed;inset:0;background:rgba(255,255,255,0.72);backdrop-filter:blur(2px);z-index:1400;display:none}
+[data-theme="dark"] .fab-backdrop,[data-theme="emerald"] .fab-backdrop,[data-theme="purple"] .fab-backdrop,[data-theme="amber"] .fab-backdrop,[data-theme="crimson"] .fab-backdrop{background:rgba(15,23,42,0.72)}
+.fab-backdrop.show{display:block}
+.fab-wrap{position:fixed;left:16px;bottom:68px;z-index:1450;display:flex;flex-direction:column;align-items:flex-start;gap:12px;direction:ltr}
+.fab-menu{display:none;flex-direction:column;align-items:flex-start;gap:11px}
+.fab-wrap.open .fab-menu{display:flex}
+.fab-item{display:flex;align-items:center;gap:12px;cursor:pointer;animation:fabPop .2s ease}
+@keyframes fabPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.fab-circle-sm{width:46px;height:46px;border-radius:50%;background:var(--idm-primary);color:#fff;border:2px solid rgba(255,255,255,0.28);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(0,0,0,0.3);flex-shrink:0}
+.fab-pill-lbl{padding:8px 14px;border-radius:8px;background:var(--idm-surface);color:var(--idm-text);border:1.5px solid var(--idm-primary);font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.22);white-space:nowrap}
+.fab-main-btn{width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,0.25);background:var(--idm-title-grad);color:#fff;font-size:26px;font-weight:400;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 15px rgba(0,0,0,0.35);cursor:pointer;transition:transform 0.2s}
+.fab-wrap.open .fab-main-btn{transform:rotate(45deg)}
+
+.idm-modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background-color:rgba(0,0,0,0.48);display:none;align-items:center;justify-content:center;z-index:3500;padding:10px}
+.idm-modal-overlay.active{display:flex}
+.idm-dialog{background-color:var(--idm-window-bg);border:1px solid var(--idm-border-strong);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);width:100%;max-width:96vw;display:flex;flex-direction:column;overflow:hidden;animation:modalIn .16s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.idm-dialog-header{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--idm-title-grad);color:#fff;font-weight:bold;font-size:13px}
+.idm-dialog-body{padding:14px;display:flex;flex-direction:column;gap:12px;max-height:78vh;overflow-y:auto;font-size:12px}
+.idm-dialog-footer{display:flex;align-items:center;justify-content:flex-end;padding:10px 12px;background-color:var(--idm-surface);border-top:1px solid var(--idm-border);gap:8px;flex-wrap:wrap}
+.idm-form-group{display:flex;flex-direction:column;gap:5px}
+.idm-form-group label{font-weight:600;font-size:12px}
+.idm-form-group input,.idm-form-group select,.idm-form-group textarea{padding:8px 10px;border:1px solid var(--idm-border);border-radius:var(--radius-sm);background-color:var(--idm-window-bg);color:var(--idm-text);font-size:12px;outline:none;font-family:inherit;width:100%}
+.idm-btn{padding:8px 14px;border:1px solid var(--idm-border);border-radius:var(--radius-sm);background:var(--idm-surface);color:var(--idm-text);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.idm-btn:disabled{opacity:0.4;cursor:not-allowed}
+.idm-btn-primary{background-color:var(--idm-primary);color:#fff;border-color:var(--idm-primary)}
+.idm-btn-success{background-color:#16a34a;color:#fff;border-color:#15803d}
+.idm-btn-danger{background-color:#dc2626;color:#fff;border-color:#b91c1c}
+.idm-tabs,.idm-dialog-tabs{display:flex;border-bottom:1px solid var(--idm-border);gap:4px;margin-bottom:8px;overflow-x:auto}
+.idm-tab-btn{padding:8px 12px;border:none;background:transparent;cursor:pointer;font-size:12px;font-weight:600;color:var(--idm-text-muted);border-bottom:2px solid transparent;white-space:nowrap;font-family:inherit}
+.idm-tab-btn.active{color:var(--idm-primary);border-bottom-color:var(--idm-primary)}
+.idm-tab-content{display:none;flex-direction:column;gap:10px}
+.idm-tab-content.active{display:flex}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.theme-card{padding:9px 10px;border-radius:8px;border:2px solid var(--idm-border);cursor:pointer;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;background:var(--idm-surface);color:var(--idm-text)}
+.theme-card.active{border-color:var(--idm-primary)}
+.theme-swatch{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:1px solid rgba(255,255,255,0.3)}
+.about-card{background:var(--idm-window-bg);max-width:410px;border-radius:10px;overflow:hidden}
+.about-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px;font-size:16px;font-weight:700}
+.about-rows{padding:6px 18px 14px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;line-height:1.5;border-bottom:1px solid var(--idm-border)}
+.about-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px 18px;font-size:13px;font-weight:600;border-bottom:1px solid var(--idm-border)}
+.about-links div{cursor:pointer;color:var(--idm-text)}
+.about-actions{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;font-size:13px;font-weight:700;color:var(--idm-primary)}
+.about-actions span{cursor:pointer}
+.bg-step-box{padding:10px;border:1px solid var(--idm-border);border-radius:8px;background:var(--idm-surface);display:flex;flex-direction:column;gap:6px}
+.perm-pill-btn{padding:6px 11px;border-radius:6px;border:none;font-size:11px;font-weight:800;color:#fff;cursor:pointer;flex-shrink:0;font-family:inherit;min-width:74px;text-align:center}
+.perm-pill-btn.denied{background:#dc2626}.perm-pill-btn.granted{background:#16a34a}
+.idm-classic-dialog{background-color:var(--idm-classic-bg);border:1px solid var(--idm-classic-border);border-radius:5px;max-width:520px}
+.idm-classic-titlebar{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;background:linear-gradient(180deg,#ffffff,#e5e7eb);border-bottom:1px solid #cbd5e1;color:#111827;font-size:12px;font-weight:600}
+[data-theme="dark"] .idm-classic-titlebar,[data-theme="emerald"] .idm-classic-titlebar,[data-theme="purple"] .idm-classic-titlebar,[data-theme="amber"] .idm-classic-titlebar,[data-theme="crimson"] .idm-classic-titlebar{background:var(--idm-surface-alt);border-bottom-color:var(--idm-border);color:var(--idm-text)}
+.idm-classic-close{width:22px;height:22px;border:1px solid transparent;background:transparent;color:inherit;cursor:pointer;border-radius:3px;font-size:13px}
+.idm-info-grid{display:flex;gap:12px;align-items:flex-start}
+.idm-info-fields{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
+.idm-info-row{display:grid;grid-template-columns:74px 1fr;align-items:center;gap:6px}
+.idm-info-row label{font-size:11px;font-weight:600;color:var(--idm-text)}
+.idm-classic-input{padding:5px 8px;border:1px solid var(--idm-classic-border);background:var(--idm-classic-input);color:var(--idm-text);font-size:12px;border-radius:2px;width:100%;outline:none;font-family:inherit}
+.idm-info-sidebox{width:86px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:4px}
+.idm-ext-badge{display:inline-block;padding:2px 8px;background:var(--idm-primary);color:#fff;font-size:10px;font-weight:800;border-radius:4px;text-transform:uppercase}
+.idm-size-side{display:flex;align-items:center;justify-content:center;gap:4px;font-size:11px;font-weight:700;color:var(--idm-text);flex-wrap:wrap}
+.idm-classic-footer{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;background:var(--idm-classic-bg);border-top:1px solid var(--idm-classic-border);flex-wrap:wrap}
+.idm-classic-btn{min-width:78px;padding:6px 12px;background:linear-gradient(180deg,#f9fafb,#e5e7eb);border:1px solid #888;border-radius:2px;font-size:11px;font-weight:600;cursor:pointer;color:#111827;font-family:inherit}
+.idm-classic-btn.primary{border:2px solid #0078d7;background:linear-gradient(180deg,#f0f9ff,#dbeafe)}
+.idm-classic-btn:disabled{opacity:0.4;cursor:not-allowed}
+[data-theme="dark"] .idm-classic-btn,[data-theme="emerald"] .idm-classic-btn,[data-theme="purple"] .idm-classic-btn,[data-theme="amber"] .idm-classic-btn,[data-theme="crimson"] .idm-classic-btn{background:var(--idm-surface);border-color:var(--idm-border-strong);color:var(--idm-text)}
+[data-theme="dark"] .idm-classic-btn.primary,[data-theme="emerald"] .idm-classic-btn.primary,[data-theme="purple"] .idm-classic-btn.primary,[data-theme="amber"] .idm-classic-btn.primary,[data-theme="crimson"] .idm-classic-btn.primary{border-color:var(--idm-primary);background:var(--idm-primary);color:#fff}
+.idm-progress-dialog{background-color:var(--idm-classic-bg);border:1px solid var(--idm-classic-border)}
+.idm-classic-tabs{display:flex;gap:2px;padding:6px 8px 0;background:var(--idm-classic-bg);border-bottom:1px solid var(--idm-classic-border);overflow-x:auto}
+.idm-classic-tab-btn{padding:6px 10px;font-size:11px;background:var(--idm-surface-alt);border:1px solid var(--idm-border);border-bottom:none;border-radius:3px 3px 0 0;cursor:pointer;color:var(--idm-text-muted);white-space:nowrap;font-family:inherit}
+.idm-classic-tab-btn.active{background:var(--idm-window-bg);font-weight:700;color:var(--idm-primary)}
+.idm-classic-tab-pane{display:none;flex-direction:column;gap:8px;padding:10px}
+.idm-classic-tab-pane.active{display:flex}
+.idm-status-box{background:var(--idm-classic-input);border:1px solid var(--idm-classic-border);padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:11px}
+.status-url-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:left;color:var(--idm-primary);font-weight:500}
+.status-data-grid{display:grid;grid-template-columns:110px 1fr;row-gap:3px;direction:ltr;text-align:left}
+.status-data-grid .lbl{color:var(--idm-text-muted)}.status-data-grid .val{color:var(--idm-text);font-weight:600}.status-data-grid .val.status-blue{color:var(--idm-primary)}
+.idm-green-progress-bar{width:100%;height:20px;background:#e5e7eb;border:1px solid #9ca3af}
+.idm-green-fill{height:100%;width:0%;background:#00a651;transition:width 0.2s linear}
+.idm-action-btns-row{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+.idm-connection-details-panel{display:flex;flex-direction:column;gap:5px}
+.idm-multi-stream-track{width:100%;height:16px;background:var(--idm-surface);border:1px solid var(--idm-classic-border);display:flex}
+.stream-cell{flex:1;height:100%;border-right:1px solid #ef4444;background:var(--idm-segment-bg)}.stream-cell:last-child{border-right:none}
+.stream-cell-fill{height:100%;background:linear-gradient(180deg,#38bdf8,#0284c7)}
+.idm-connections-table-box{border:1px solid var(--idm-classic-border);background:var(--idm-classic-input);max-height:130px;overflow-y:auto}
+.idm-conn-table{width:100%;border-collapse:collapse;font-size:11px;direction:ltr;text-align:left}
+.idm-conn-table th{background:var(--idm-surface);padding:4px 6px;border-bottom:1px solid var(--idm-border);position:sticky;top:0}
+.idm-conn-table td{padding:3px 6px;border-bottom:1px solid var(--idm-border)}
+
+.idm-browser-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:transparent;z-index:2000;display:none;flex-direction:column;overflow:hidden}
+.idm-browser-overlay.active{display:flex}
+.browser-top-stack{display:flex;flex-direction:column;flex-shrink:0;position:relative;z-index:2050}
+.browser-navbar{display:flex;align-items:center;background:var(--idm-title-grad);color:#fff;padding:5px 6px;gap:5px;height:48px;flex-shrink:0}
+.browser-navbar.incognito-mode{background:linear-gradient(180deg,#312e81,#1e1b4b)}
+.browser-nav-actions{display:flex;align-items:center;gap:3px;flex-shrink:0}
+.browser-btn{width:30px;height:30px;border-radius:5px;border:1px solid rgba(255,255,255,0.25);background:rgba(255,255,255,0.12);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;font-size:12px}
+.browser-url-bar{flex:1;display:flex;align-items:center;background:#fff;border-radius:6px;padding:4px 8px;gap:4px;min-width:60px}
+[data-theme="dark"] .browser-url-bar,[data-theme="emerald"] .browser-url-bar,[data-theme="purple"] .browser-url-bar,[data-theme="amber"] .browser-url-bar,[data-theme="crimson"] .browser-url-bar{background:var(--idm-surface);border:1px solid var(--idm-border)}
+.browser-url-bar input{flex:1;border:none;outline:none;font-size:12px;background:transparent;color:#0f172a;direction:ltr;min-width:0}
+[data-theme="dark"] .browser-url-bar input,[data-theme="emerald"] .browser-url-bar input,[data-theme="purple"] .browser-url-bar input,[data-theme="amber"] .browser-url-bar input,[data-theme="crimson"] .browser-url-bar input{color:var(--idm-text)}
+.browser-incognito-pill{display:none;align-items:center;gap:2px;background:#4338ca;color:#fff;font-size:9px;font-weight:700;padding:2px 5px;border-radius:4px;flex-shrink:0}
+.browser-incognito-pill.show{display:inline-flex}
+.browser-page-progress-track{width:100%;height:3px;background:rgba(255,255,255,0.12);position:relative;overflow:hidden;flex-shrink:0}
+.browser-page-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#e8a87c,#22c55e);transition:width 0.18s ease,opacity 0.25s ease;opacity:0}
+.browser-page-progress-fill.active{opacity:1}
+.browser-refresh-banner{display:none;align-items:center;justify-content:space-between;padding:6px 10px;background:#fef3c7;color:#92400e;border-bottom:1px solid #fcd34d;font-size:11px;font-weight:bold;gap:8px}
+.browser-refresh-banner.show{display:flex}
+.browser-find-bar{display:none;align-items:center;gap:6px;padding:6px 8px;background:var(--idm-surface);border-bottom:1px solid var(--idm-border)}
+.browser-find-bar.show{display:flex}
+.browser-find-bar input{flex:1;padding:5px 8px;border:1px solid var(--idm-border);border-radius:6px;font-size:12px;background:var(--idm-window-bg);color:var(--idm-text);outline:none}
+.browser-bookmarks-bar{display:flex;align-items:center;gap:6px;padding:5px 8px;height:41px;background:var(--idm-surface);border-bottom:1px solid var(--idm-border);overflow-x:auto;flex-shrink:0}
+.bookmark-chip{padding:5px 10px;background:var(--idm-window-bg);border:1px solid var(--idm-border);border-radius:14px;font-size:11px;cursor:pointer;white-space:nowrap;color:var(--idm-text);display:inline-flex;align-items:center;gap:4px;flex-shrink:0}
+.browser-sniffer-top-btn{padding:0 8px;height:30px;background:linear-gradient(135deg,#0284c7,#2563eb);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:6px;font-size:10px;font-weight:bold;cursor:pointer;display:inline-flex;align-items:center;gap:3px;flex-shrink:0;white-space:nowrap;font-family:inherit}
+.browser-sniffer-top-btn.has-items{background:linear-gradient(135deg,#16a34a,#0284c7);animation:pulseSniffer 1.8s infinite}
+@media (max-width:390px){.sniff-label{display:none}}
+.browser-viewport{flex:1;position:relative;overflow:hidden;background:transparent;display:flex;flex-direction:column}
+.browser-viewport iframe{width:100%;height:100%;border:none;flex:1;background:#fff}
+.browser-fallback-box{display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:12px;flex:1;color:var(--idm-text);background:var(--idm-window-bg)}
+.browser-fallback-box.show{display:flex}
+@keyframes pulseSniffer{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+/* REDESIGNED SLEEK ARABIC BROWSER SIDEBAR */
+.browser-sidebar-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.52);backdrop-filter:blur(2px);z-index:3100;display:none;touch-action:none}
+.browser-sidebar-overlay.active{display:block}
+.browser-sidebar{position:fixed;top:0;bottom:0;right:-320px;width:308px;max-width:87vw;background:linear-gradient(180deg,#120f17,#0d0b12);color:#f3eff8;border-left:1px solid #2b2438;z-index:3150;transition:right 0.24s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;overflow:hidden;box-shadow:-8px 0 30px rgba(0,0,0,0.6)}
+.browser-sidebar.open{right:0}
+.adm-sidebar-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(90deg,#1e1b2e,#161322);border-bottom:1px solid #2d2640;flex-shrink:0}
+.adm-sidebar-topbar span{font-size:14px;font-weight:800;color:#e9d5ff;letter-spacing:.2px}
+.adm-close-x{width:28px;height:28px;border-radius:50%;border:1px solid #3d3354;background:#241e33;color:#e9d5ff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.adm-top-iconstrip{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:8px 10px;background:#161321;border-bottom:1px solid #262036;flex-shrink:0}
+.adm-icon-mini{height:32px;border-radius:8px;border:1px solid #352c4a;background:#211c30;color:#f3eff8;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.adm-net-pill{padding:6px 12px;font-size:11px;font-weight:700;text-align:center;color:#fff;flex-shrink:0}
+.adm-net-pill.online{background:linear-gradient(90deg,#15803d,#16a34a)}.adm-net-pill.offline{background:linear-gradient(90deg,#b91c1c,#dc2626)}
+.adm-sidebar-scroll{flex:1;overflow-y:auto;overflow-x:hidden!important;touch-action:pan-y!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:8px}
+.adm-quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.adm-quick-btn{display:flex;align-items:center;justify-content:center;gap:5px;padding:9px 6px;border:1px solid #352c4a;border-radius:10px;background:#1d1829;color:#f3eff8;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;text-align:center}
+.adm-quick-btn.accent{background:linear-gradient(135deg,#2563eb,#0284c7);color:#fff;border-color:transparent}
+.adm-quick-btn.incog{background:linear-gradient(135deg,#4f46e5,#312e81);color:#fff;border-color:#6366f1}
+.adm-quick-btn.iptv{background:linear-gradient(135deg,#9333ea,#6b21a8);color:#fff;border-color:transparent}
+.adm-quick-btn.danger{background:#2d151b;color:#fca5a5;border-color:#5c222d}
+.adm-group{border:1px solid #272136;border-radius:12px;background:#171322;margin-bottom:8px;overflow:hidden}
+.adm-group-header{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;cursor:pointer;color:#e9d5ff;font-size:12.5px;font-weight:700;background:#1d182b}
+.adm-group-arrow{font-size:11px;color:#a78bfa;transition:transform 0.2s;flex-shrink:0}
+.adm-group.collapsed .adm-group-arrow{transform:rotate(180deg)}
+.adm-group.collapsed .adm-group-body{display:none}
+.adm-group-body{display:block;padding:2px 0;background:#14101d}
+.adm-subbar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:#1a1526;border-top:1px solid #262036;border-bottom:1px solid #262036;font-size:11px;color:#b8accf;gap:6px}
+.adm-danger-link{background:transparent;border:none;color:#f87171;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+.adm-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;gap:10px;cursor:pointer;font-size:12px;color:#f3eff8;width:100%;min-width:0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.adm-row:last-child{border-bottom:none}
+.adm-row:active{background:#241e33}
+.adm-row-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;color:#f3eff8}
+.adm-row-sub{font-size:10px;color:#9c8fb8;direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;max-width:100%}
+.adm-switch-wrap{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.adm-switch{position:relative;display:inline-block;width:40px;height:20px}
+.adm-switch input{opacity:0;width:0;height:0}
+.adm-slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background-color:#352e45;transition:.2s;border-radius:22px;border:1px solid #4c4263}
+.adm-slider:before{position:absolute;content:"";height:14px;width:14px;left:2px;bottom:2px;background-color:#c4b5fd;transition:.2s;border-radius:50%}
+.adm-switch input:checked+.adm-slider{background-color:#8b5cf6;border-color:#a78bfa}
+.adm-switch input:checked+.adm-slider:before{transform:translateX(20px);background-color:#fff}
+.adm-tab-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;gap:8px;cursor:pointer;border-bottom:1px solid #221c30;width:100%;min-width:0;overflow:hidden;color:#f3eff8}
+.adm-tab-row.active{background:#261f38;border-right:3px solid #a78bfa}
+.adm-tab-row.incog{background:rgba(79,70,229,0.14)}.adm-tab-row.incog.active{background:rgba(79,70,229,0.28);border-right:3px solid #818cf8}
+.browser-tab-info{flex:1;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+.browser-tab-title{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:5px;min-width:0;color:#f3eff8}
+.adm-x-btn{width:24px;height:24px;border-radius:50%;border:1px solid #453a5e;background:#211b2e;color:#f87171;font-size:11px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.adm-translate-card{padding:10px 12px;display:flex;flex-direction:column;gap:8px;background:#14101d}
+.adm-translate-row{display:grid;grid-template-columns:30px 1fr;align-items:center;gap:6px;font-size:11.5px;color:#e9d5ff;font-weight:600}
+.adm-translate-row select{padding:7px 8px;border:1px solid #352c4a;border-radius:6px;background:#211c30;color:#f3eff8;font-size:11.5px;font-family:inherit;outline:none;width:100%}
+
+.ctx-menu-card{background:#2b2b2e;color:#f4f4f5;border-radius:14px;width:100%;max-width:320px;overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,0.55);border:1px solid #3f3f46;max-height:82vh;overflow-y:auto}
+.ctx-menu-item{padding:12px 16px;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06)}
+.ctx-menu-item:active{background:#3f3f46}.ctx-menu-item.disabled{opacity:0.35;pointer-events:none}
+.ctx-menu-divider{height:6px;background:#1f1f22}
+.resource-filter-bar{display:flex;gap:5px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--idm-border);flex-shrink:0}
+.res-chip{padding:5px 10px;border-radius:14px;border:1px solid var(--idm-border);background:var(--idm-surface);color:var(--idm-text);font-size:11px;font-weight:700;white-space:nowrap;cursor:pointer}
+.res-chip.active{background:var(--idm-primary);color:#fff;border-color:var(--idm-primary)}
+.resource-item-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px;border:1px solid var(--idm-border);border-radius:6px;background:var(--idm-surface)}
+.res-dots-btn{width:32px;height:32px;border-radius:6px;border:1px solid var(--idm-border);background:var(--idm-window-bg);color:var(--idm-text);font-size:17px;font-weight:bold;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.res-type-badge{font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;background:var(--idm-border);color:var(--idm-text);text-transform:uppercase;flex-shrink:0}
+.res-type-badge.iptv{background:#dcfce7;color:#166534}.res-type-badge.video{background:#fee2e2;color:#991b1b}.res-type-badge.audio{background:#f3e8ff;color:#6b21a8}.res-type-badge.image{background:#e0f2fe;color:#075985}.res-type-badge.text{background:#fef3c7;color:#92400e}
+
+.torrent-drop-zone{border:2px dashed var(--idm-border-strong);border-radius:var(--radius-md);padding:22px 14px;text-align:center;cursor:pointer;background:var(--idm-surface)}
+.privacy-policy-content{display:flex;flex-direction:column;gap:10px;line-height:1.75;font-size:12px;color:var(--idm-text)}
+.privacy-policy-section{background:var(--idm-surface);border:1px solid var(--idm-border);border-radius:6px;padding:10px}
+.privacy-policy-section h4{color:var(--idm-primary);margin-bottom:4px;font-size:12.5px}
+.code-viewer-box{background:#fff;color:#0f172a;border:1px solid var(--idm-border);border-radius:6px;font-family:monospace;font-size:11.5px;line-height:1.55;max-height:60vh;overflow:auto;direction:ltr;text-align:left;padding:6px 0;user-select:text;-webkit-user-select:text}
+[data-theme="dark"] .code-viewer-box,[data-theme="emerald"] .code-viewer-box,[data-theme="purple"] .code-viewer-box,[data-theme="amber"] .code-viewer-box,[data-theme="crimson"] .code-viewer-box{background:#0f172a;color:#e2e8f0}
+.code-line{display:flex;align-items:flex-start;min-width:max-content;padding:0 10px 0 0}
+.code-ln{width:38px;min-width:38px;padding:0 8px 0 4px;text-align:right;color:#94a3b8;border-right:1px solid #e2e8f0;margin-right:10px;user-select:none;flex-shrink:0}
+.code-content{white-space:pre}.hl-tag{color:#5b21b6;font-weight:600}.hl-doctype{color:#1d4ed8;font-weight:600}.hl-attr{color:#dc2626}.hl-eq{color:#334155}.hl-val{color:#2563eb}.hl-comment{color:#16a34a;font-style:italic}
+.idm-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background-color:#0f172a;color:#fff;padding:10px 16px;border-radius:var(--radius-md);box-shadow:var(--shadow-lg);font-size:12px;font-weight:500;z-index:4500;opacity:0;transition:transform 0.25s ease,opacity 0.25s ease;text-align:center;max-width:90vw}
+.idm-toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="idm-app" id="idmMainApp">
+    <video id="appBgVideo" autoplay loop muted playsinline></video>
+    <header class="idm-titlebar">
+        <div class="idm-title-content"><button class="idm-win-btn" onclick="toggleMainSidebar()"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button><svg class="idm-logo-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#0284c7"/><path d="M12 6v8m-4-4l4 4 4-4m-6 6h4" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mobile Download Manager</span></div>
+        <div class="idm-titlebar-actions"><button class="idm-win-btn" onclick="openIptvPlayerModal()" title="مشغل IPTV">📺</button><button class="idm-win-btn" onclick="toggleDarkMode()" title="تبديل الثيم"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button><button class="idm-win-btn" onclick="openAboutDialog()" title="حول التطبيق">?</button></div>
+    </header>
+
+    <nav class="idm-menubar">
+        <div class="idm-menu-item" onclick="toggleDropdownMenu('menuTasks')"><span>المهام</span><div class="idm-dropdown-menu" id="menuTasks"><div class="idm-dropdown-item" onclick="openAddUrlDialog()"><span>إضافة تنزيل جديد...</span></div><div class="idm-dropdown-item" onclick="openIptvPlayerModal()"><span>مشغل IPTV</span></div><div class="idm-dropdown-item" onclick="openSiteGrabber()"><span>ملتقط المواقع</span></div><div class="idm-dropdown-divider"></div><div class="idm-dropdown-item" onclick="deleteCompletedTasks()"><span>تفريغ المكتملة</span></div></div></div>
+        <div class="idm-menu-item" onclick="toggleDropdownMenu('menuFile')"><span>ملف</span><div class="idm-dropdown-menu" id="menuFile"><div class="idm-dropdown-item" onclick="startAllDownloads()"><span>استئناف الكل</span></div><div class="idm-dropdown-item" onclick="stopAllDownloads()"><span>إيقاف الكل</span></div><div class="idm-dropdown-divider"></div><div class="idm-dropdown-item" onclick="openOptionsDialog()"><span>الخيارات والثيمات...</span></div></div></div>
+        <div class="idm-menu-item" onclick="toggleDropdownMenu('menuDownloads')"><span>تنزيلات</span><div class="idm-dropdown-menu" id="menuDownloads"><div class="idm-dropdown-item" onclick="resumeSelectedOrFirst()"><span>استئناف المحدد</span></div><div class="idm-dropdown-item" onclick="pauseSelectedTask()"><span>إيقاف المحدد</span></div><div class="idm-dropdown-item" onclick="openRefreshLinkSelected()"><span>تجديد الرابط...</span></div><div class="idm-dropdown-item" onclick="deleteSelectedTask()"><span>حذف المحدد</span></div><div class="idm-dropdown-divider"></div><div class="idm-dropdown-item" onclick="openSchedulerModal()"><span>المجدول...</span></div></div></div>
+        <div class="idm-menu-item" onclick="toggleDropdownMenu('menuHelp')"><span>مساعدة</span><div class="idm-dropdown-menu" id="menuHelp"><div class="idm-dropdown-item" onclick="showModal('privacyPolicyModal')"><span>الخصوصية</span></div><div class="idm-dropdown-item" onclick="openAboutDialog()"><span>حول التطبيق</span></div></div></div>
+    </nav>
+
+    <div class="idm-toolbar">
+        <button class="idm-tool-btn" onclick="openInternalBrowser()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><span class="idm-tool-label">المتصفح</span></button>
+        <button class="idm-tool-btn" onclick="openIptvPlayerModal()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#a855f7" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><polyline points="17 2 12 7 7 2"/><polygon points="10 11 16 14 10 17 10 11" fill="#a855f7"/></svg></div><span class="idm-tool-label">مشغل IPTV</span></button>
+        <button class="idm-tool-btn" onclick="openTorrentDialog()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 12l4 4 4-4"/><path d="M12 8v8"/></svg></div><span class="idm-tool-label">تورنت</span></button>
+        <div class="idm-toolbar-divider"></div>
+        <button class="idm-tool-btn" onclick="openAddUrlDialog()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><span class="idm-tool-label">إضافة رابط</span></button>
+        <button class="idm-tool-btn" id="btnResume" onclick="resumeSelectedOrFirst()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="#22c55e"><polygon points="6 4 20 12 6 20 6 4"/></svg></div><span class="idm-tool-label">بدء / استئناف</span></button>
+        <button class="idm-tool-btn" id="btnStop" onclick="pauseSelectedTask()" disabled><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="#eab308"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></div><span class="idm-tool-label">إيقاف</span></button>
+        <button class="idm-tool-btn" onclick="stopAllDownloads()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="#ef4444"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></div><span class="idm-tool-label">إيقاف الكل</span></button>
+        <button class="idm-tool-btn" id="btnDelete" onclick="deleteSelectedTask()" disabled><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><span class="idm-tool-label">حذف</span></button>
+        <button class="idm-tool-btn" onclick="deleteCompletedTasks()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M6 6v14a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg></div><span class="idm-tool-label">حذف المكتمل</span></button>
+        <div class="idm-toolbar-divider"></div>
+        <button class="idm-tool-btn" id="btnTurboSpeed" onclick="toggleTurboSpeed()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="#f59e0b"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span class="idm-tool-label">توربو 64X</span></button>
+        <button class="idm-tool-btn" onclick="openOptionsDialog()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><span class="idm-tool-label">الخيارات</span></button>
+        <button class="idm-tool-btn" onclick="openSchedulerModal()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><span class="idm-tool-label">المجدول</span></button>
+        <button class="idm-tool-btn" onclick="openSiteGrabber()"><div class="idm-tool-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg></div><span class="idm-tool-label">الـ Grabber</span></button>
+    </div>
+
+    <div class="idm-workspace">
+        <div class="idm-sidebar-overlay" id="mainSidebarOverlay" onclick="toggleMainSidebar()"></div>
+        <aside class="idm-sidebar" id="mainSidebar">
+            <div class="idm-sidebar-header"><span>القائمة الجانبية</span><button class="idm-win-btn" onclick="toggleMainSidebar()">✕</button></div>
+            <div class="net-status-banner online" id="mainNetStatusBanner"><span>متصل بالانترنت</span></div>
+            <div class="idm-switch-row" style="border-bottom:1px solid var(--idm-border); background:var(--idm-surface);"><span>الاستئناف التلقائي عند الاتصال</span><label class="idm-switch"><input type="checkbox" id="sidebarAutoResumeSwitch" onchange="setAutoResumeEnabled(this.checked)"><span class="idm-slider"></span></label></div>
+
+            <ul class="idm-tree">
+                <li class="idm-tree-item selected" data-cat="all" onclick="selectCategory('all')"><span>جميع التنزيلات</span><span class="idm-tree-badge" id="badge_all">0</span></li>
+                <li class="idm-tree-item" data-cat="unfinished" onclick="selectCategory('unfinished')"><span>غير مكتملة</span><span class="idm-tree-badge" id="badge_unfinished">0</span></li>
+                <li class="idm-tree-item" data-cat="finished" onclick="selectCategory('finished')"><span>مكتملة</span><span class="idm-tree-badge" id="badge_finished">0</span></li>
+                <li class="idm-tree-item" data-cat="grabber" onclick="selectCategory('grabber')"><span>مشاريع Grabber</span><span class="idm-tree-badge" id="badge_grabber">0</span></li>
+                <li class="idm-tree-item" data-cat="queue" onclick="selectCategory('queue')"><span>قوائم الانتظار</span><span class="idm-tree-badge" id="badge_queue">0</span></li>
+                <div style="height:1px; background:var(--idm-border); margin:6px 10px;"></div>
+                <div style="padding:4px 14px; font-size:11px; color:var(--idm-text-muted); font-weight:bold;">أنواع الملفات</div>
+                <li class="idm-tree-item idm-tree-sub" data-cat="compressed" onclick="selectCategory('compressed')"><span>ملفات مضغوطة</span><span class="idm-tree-badge" id="badge_compressed">0</span></li>
+                <li class="idm-tree-item idm-tree-sub" data-cat="documents" onclick="selectCategory('documents')"><span>مستندات وكتب</span><span class="idm-tree-badge" id="badge_documents">0</span></li>
+                <li class="idm-tree-item idm-tree-sub" data-cat="programs" onclick="selectCategory('programs')"><span>برامج وتطبيقات</span><span class="idm-tree-badge" id="badge_programs">0</span></li>
+                <li class="idm-tree-item idm-tree-sub" data-cat="video" onclick="selectCategory('video')"><span>فيديو وأفلام</span><span class="idm-tree-badge" id="badge_video">0</span></li>
+                <li class="idm-tree-item idm-tree-sub" data-cat="music" onclick="selectCategory('music')"><span>صوتيات وموسيقى</span><span class="idm-tree-badge" id="badge_music">0</span></li>
+                <li class="idm-tree-item idm-tree-sub" data-cat="torrent" onclick="selectCategory('torrent')"><span>ملفات تورنت</span><span class="idm-tree-badge" id="badge_torrent">0</span></li>
+                <div style="height:1px; background:var(--idm-border); margin:6px 10px;"></div>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openInternalBrowser();"><span>🌐 فتح المتصفح</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openIptvPlayerModal();"><span>📺 مشغل IPTV</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openTorrentDialog();"><span>🧲 استيراد ملف تورنت (.torrent)</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); AndroidBridge.openFolder('/storage/emulated/0/Download/MDM/', '');"><span>📂 فتح مجلد التنزيلات (MDM)</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openBgPermissionsModal();"><span>🔐 الصلاحيات وإعدادات الخلفية</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openOptionsDialog('optTabTheme');"><span>🎨 الثيمات والخلفيات المتحركة</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openOptionsDialog();"><span>⚙ الإعدادات والخيارات</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); showModal('privacyPolicyModal');"><span>🔒 الخصوصية</span></li>
+                <li class="idm-tree-item" onclick="toggleMainSidebar(); openAboutDialog();"><span>ℹ️ حول التطبيق</span></li>
+            </ul>
+        </aside>
+
+        <main class="idm-content-view">
+            <div class="idm-filterbar">
+                <div class="idm-search-box"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="searchInput" placeholder="بحث في التنزيلات..." onfocus="showMainSearchHistory()" oninput="IDM_STATE.searchQuery = this.value; renderTasksList();" onkeydown="if(event.key==='Enter'){ addSearchHistoryWord(this.value); hideMainSearchHistory(); }"></div>
+                <button class="idm-sm-btn" onclick="toggleMainSearchHistory()">🕒 السجل</button>
+                <button class="idm-btn idm-btn-primary" style="padding:7px 12px; font-size:12px;" onclick="toggleFabMenu(true)">+ إضافة</button>
+            </div>
+            <div class="search-history-panel" id="mainSearchHistoryPanel"><div class="search-history-header"><span>سجل البحث المحفوظ</span><button class="clear-all-history-btn" onclick="clearAllMainSearchHistory()">مسح كل السجل</button></div><div id="mainSearchHistoryList"></div></div>
+            <div class="idm-cards-container" id="cardsContainer"></div>
+            <div class="idm-empty-state" id="emptyState" style="display:none;"><svg class="idm-empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><div>قائمة التنزيلات فارغة حالياً</div><button class="idm-btn idm-btn-primary" onclick="toggleFabMenu(true)">+ إضافة رابط للتنزيل الآن</button></div>
+        </main>
+    </div>
+
+    <div class="fab-backdrop" id="fabBackdrop" onclick="toggleFabMenu(false)"></div>
+    <input type="file" id="importTxtFileInput" accept=".txt,text/plain,*/*" style="display:none;" onchange="handleImportTxtFile(event)">
+    <div class="fab-wrap" id="fabWrap">
+        <div class="fab-menu">
+            <div class="fab-item" onclick="toggleFabMenu(false); document.getElementById('importTxtFileInput').click();"><div class="fab-circle-sm">📄</div><div class="fab-pill-lbl">استيراد من ملف نصي</div></div>
+            <div class="fab-item" onclick="toggleFabMenu(false); addLinkFromClipboard();"><div class="fab-circle-sm">📋</div><div class="fab-pill-lbl">من الحافظة</div></div>
+            <div class="fab-item" onclick="toggleFabMenu(false); openAddUrlDialog();"><div class="fab-circle-sm">🔗</div><div class="fab-pill-lbl">إضافة رابط</div></div>
+        </div>
+        <button class="fab-main-btn" id="fabMainBtn" onclick="toggleFabMenu()">+</button>
+    </div>
+
+    <footer class="idm-statusbar">
+        <div class="idm-status-left"><span style="display:flex; align-items:center; gap:5px;"><span class="status-indicator" id="statusNetDot"></span><span id="statusTaskCount">الملفات: 0</span></span><span id="statusTotalSpeed">السرعة: 0 ك.ب/ث</span><span id="statusConnections">الاتصالات: 0</span><span id="statusTurboIndicator" class="turbo-badge" style="display:none;">⚡ TURBO 64X</span></div>
+        <div class="idm-status-right"><span id="statusBarClock">--:--:--</span></div>
+    </footer>
+</div>
+
+<!-- Startup Permissions Dialog -->
+<div class="idm-modal-overlay" id="bgPermissionsModal">
+    <div class="idm-dialog" style="max-width:440px;">
+        <div class="idm-dialog-header"><span>⚙ صلاحيات اختيارية لتحسين التجربة</span><button class="idm-win-btn" onclick="confirmBgSetupDone()">✕</button></div>
+        <div class="idm-dialog-body" style="gap:8px;">
+            <p style="font-size:12px; line-height:1.55;">لضمان عمل التحميلات والمتصفح ومشغل IPTV وكافة أدوات البرنامج بأفضل أداء، يمكنك منح الصلاحيات التالية:</p>
+            <div id="bgPermissionsRowsList" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+        <div class="idm-dialog-footer" style="justify-content:center;">
+            <button class="idm-btn idm-btn-success" style="width:100%;" onclick="confirmBgSetupDone()">✔ متابعة إلى البرنامج</button>
+        </div>
+    </div>
+</div>
+
+<!-- Selection Action Dialog -->
+<div class="idm-modal-overlay" id="selectionActionModal" onclick="if(event.target===this) closeModal('selectionActionModal')">
+    <div class="idm-dialog" style="max-width:390px;">
+        <div class="idm-dialog-header"><span>📌 النص المحدد — Mobile Download Manager</span><button class="idm-win-btn" onclick="closeModal('selectionActionModal')">✕</button></div>
+        <div class="idm-dialog-body">
+            <div id="selActionPreview" style="padding:9px; background:var(--idm-surface); border:1px solid var(--idm-border); border-radius:6px; font-size:12px; word-break:break-all; max-height:100px; overflow-y:auto; direction:ltr; text-align:left;"></div>
+            <div id="selActionButtons" style="display:flex; flex-direction:column; gap:7px;"></div>
+        </div>
+        <div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('selectionActionModal')">إغلاق</button></div>
+    </div>
+</div>
+<!-- Tabs Manager Modal -->
+<div class="idm-modal-overlay" id="tabsManagerModal" onclick="if(event.target===this) closeModal('tabsManagerModal')">
+    <div class="idm-dialog" style="max-width:440px;">
+        <div class="idm-dialog-header"><span>🗂 النوافذ المفتوحة (<span id="tabsModalCountSpan">0</span>)</span><button class="idm-win-btn" onclick="closeModal('tabsManagerModal')">✕</button></div>
+        <div class="idm-dialog-body" style="gap:8px;">
+            <div style="display:flex;gap:6px;">
+                <button class="idm-btn idm-btn-primary" style="flex:1;" onclick="closeModal('tabsManagerModal');openNewBrowserTab('https://www.google.com',false);">+ نافذة جديدة</button>
+                <button class="idm-btn idm-btn-danger" onclick="closeModal('tabsManagerModal');closeAllBrowserTabs();">🗑 إغلاق الكل</button>
+            </div>
+            <div id="tabsModalListBox" style="display:flex;flex-direction:column;gap:7px;max-height:52vh;overflow-y:auto;"></div>
+        </div>
+        <div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('tabsManagerModal')">إغلاق</button></div>
+    </div>
+</div>
+
+<!-- Standard Modals -->
+<div class="idm-modal-overlay" id="addUrlModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>إدخال عنوان جديد للتحميل</span><button class="idm-win-btn" onclick="closeModal('addUrlModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-form-group"><label>عنوان URL:</label><input type="url" id="addUrlInput" placeholder="https://example.com/App.apk" style="direction:ltr;"></div><div class="idm-form-group"><label>اسم المستخدم (اختياري):</label><input type="text" id="addAuthUser" placeholder="User"></div><div class="idm-form-group"><label>كلمة المرور (اختياري):</label><input type="password" id="addAuthPass" placeholder="••••"></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" onclick="submitAddUrl()">حسناً / فتح محرر التنزيل</button><button class="idm-btn" onclick="closeModal('addUrlModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="downloadInfoModal"><div class="idm-dialog idm-classic-dialog"><div class="idm-classic-titlebar"><div style="display:flex; align-items:center; gap:6px;"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="10" fill="#16a34a"/><path d="M12 7v8m-3-3l3 3 3-3" stroke="#fff" stroke-width="2" fill="none"/></svg><span>معلومات ملف التنزيل</span></div><button class="idm-classic-close" onclick="closeModal('downloadInfoModal')">✕</button></div><div class="idm-dialog-body" style="background:var(--idm-classic-bg); gap:10px; padding:12px;"><div id="refreshModeAlert" style="display:none; padding:7px 10px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d; border-radius:4px; font-weight:bold; font-size:11px;">🔄 وضع تجديد الرابط</div><div id="unresolvedHintAlert" style="display:none; padding:7px 10px; background:#e0f2fe; color:#0369a1; border:1px solid #bae6fd; border-radius:4px; font-weight:bold; font-size:11px;">🌐 حجم الملف غير محدد — سيتم نقلك للمتصفح لتنزيله.</div><div class="idm-info-grid"><div class="idm-info-fields"><div class="idm-info-row"><label>الرابط URL</label><input type="text" class="idm-classic-input" id="infoFileUrl" style="direction:ltr;"></div><div class="idm-info-row"><label>الفئة</label><select class="idm-classic-input" id="infoFileCategory" onchange="onInfoCategoryChanged(this.value)"><option value="programs">برامج وتطبيقات</option><option value="compressed">ملفات مضغوطة</option><option value="video">فيديو</option><option value="music">صوتيات وموسيقى</option><option value="documents">مستندات ونصوص</option><option value="torrent">تورنت</option></select></div><div class="idm-info-row"><label>حفظ باسم</label><input type="text" class="idm-classic-input" id="infoFileName" style="direction:ltr; text-align:left;" oninput="updateFileFormatSideDisplay(this.value)"></div><label style="display:flex; align-items:center; gap:6px; font-size:11px; margin-right:80px; cursor:pointer;"><input type="checkbox" checked id="infoRememberPathCheck"><span>تذكر هذا المسار لهذه الفئة</span></label><div class="idm-info-row"><label>مجلد الحفظ</label><input type="text" class="idm-classic-input" id="infoFilePath" style="direction:ltr;" value="/storage/emulated/0/Download/MDM/"></div><div class="idm-info-row"><label>الوصف</label><input type="text" class="idm-classic-input" id="infoFileDesc" placeholder="وصف اختياري..."></div></div><div class="idm-info-sidebox"><div id="infoSideIcon" style="width:44px; height:44px;"></div><span class="idm-ext-badge" id="infoExtBadge">FILE</span><div class="idm-size-side"><span class="idm-circular-spinner active" id="infoSizeSpinner"></span><span id="infoFileSize">جاري الفحص...</span></div></div></div></div><div class="idm-classic-footer"><button class="idm-classic-btn" onclick="confirmStartDownload(false)">التنزيل لاحقاً</button><button class="idm-classic-btn primary" onclick="confirmStartDownload(true)">بدء التحميل</button><button class="idm-classic-btn" onclick="closeModal('downloadInfoModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="completeModal"><div class="idm-dialog idm-classic-dialog"><div class="idm-classic-titlebar"><div style="display:flex; align-items:center; gap:6px;"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="12" cy="12" r="10" fill="#16a34a"/><polyline points="8 12 11 15 16 9" stroke="#fff" stroke-width="2" fill="none"/></svg><span>اكتمل التنزيل</span></div><button class="idm-classic-close" onclick="closeModal('completeModal')">✕</button></div><div class="idm-dialog-body" style="background:var(--idm-classic-bg); gap:10px; padding:12px;"><div style="display:flex; align-items:center; gap:10px;"><div id="completeFileIcon" style="width:34px; height:34px; flex-shrink:0;"></div><div><div style="font-weight:700; font-size:13px;" id="completeFileName">App.apk</div><div style="font-size:11px; color:var(--idm-text-muted);" id="completeSummaryLine">تم تنزيل: 0 بايت</div></div></div><div class="idm-form-group" style="gap:3px;"><label style="font-size:11px;">العنوان:</label><input type="text" class="idm-classic-input" id="completeUrlBox" readonly style="direction:ltr;"></div><div class="idm-form-group" style="gap:3px;"><label style="font-size:11px;">تم الحفظ في:</label><input type="text" class="idm-classic-input" id="completeFilePath" readonly style="direction:ltr;"></div><label style="display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer;"><input type="checkbox" id="completeDontShowCheck" onchange="IDM_STATE.settings.showCompleteDialog = !this.checked; saveStateToStorage();"><span>عدم إظهار هذه النافذة مجدداً</span></label></div><div class="idm-classic-footer"><button class="idm-classic-btn primary" id="completeOpenFileBtn">فتح</button><button class="idm-classic-btn" id="completeOpenFolderBtn">فتح المجلد</button><button class="idm-classic-btn" onclick="closeModal('completeModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="aboutModal"><div class="idm-dialog about-card"><div class="about-top"><span style="display:inline-flex; align-items:center; gap:6px; cursor:pointer;" onclick="copyAboutInfo()">📋 Mobile Download Manager</span><span style="font-size:14px; color:var(--idm-text-muted);">MDM</span></div><div class="about-rows" id="aboutDeviceRows"></div><div class="about-links"><div onclick="closeModal('aboutModal'); showModal('privacyPolicyModal');">سياسة الخصوصية</div><div onclick="showToastNotification('Mobile Download Manager v2.8');">التغيير</div><div onclick="openSupportEmail('husseindeyaa7609@gmail.com');">اتصل بي (Gmail)</div><div style="direction:ltr; text-align:left;">Dev: Hussein Deyaa</div></div><div class="about-actions"><span onclick="closeModal('aboutModal')">إغلاق</span><span onclick="saveStateToStorage(); showToastNotification('✔ تمت المزامنة والحفظ');">حفظ ومزامنة</span><span onclick="openSupportEmail('husseindeyaa7609@gmail.com');">تقييم التطبيق</span></div></div></div>
+
+<!-- Captured Resources Modal -->
+<div class="idm-modal-overlay" id="siteResourcesModal">
+    <div class="idm-dialog" style="max-width:560px;">
+        <div class="idm-dialog-header"><span>📦 الملتقط الشامل للموقع (<span id="resModalTotalBadge">0</span>)</span><button class="idm-win-btn" onclick="closeModal('siteResourcesModal')">✕</button></div>
+        <div class="idm-dialog-body" style="gap:8px; padding:10px;">
+            <div class="resource-filter-bar" id="resFilterBar">
+                <button class="res-chip active" data-rf="all" onclick="setResFilter('all')">الكل</button>
+                <button class="res-chip" data-rf="iptv" onclick="setResFilter('iptv')">📺 IPTV</button>
+                <button class="res-chip" data-rf="video" onclick="setResFilter('video')">🎬 فيديو</button>
+                <button class="res-chip" data-rf="audio" onclick="setResFilter('audio')">🎵 صوت</button>
+                <button class="res-chip" data-rf="image" onclick="setResFilter('image')">🖼 صور</button>
+                <button class="res-chip" data-rf="file" onclick="setResFilter('file')">📁 ملفات</button>
+                <button class="res-chip" data-rf="text" onclick="setResFilter('text')">📄 نص</button>
+                <button class="res-chip" data-rf="link" onclick="setResFilter('link')">🔗 روابط</button>
+            </div>
+            <div id="siteResourcesList" style="display:flex; flex-direction:column; gap:7px; overflow-y:auto; max-height:54vh;"></div>
+        </div>
+        <div class="idm-dialog-footer">
+            <button class="idm-btn" onclick="AndroidBridge.triggerSnifferScan(); showToastNotification('🔄 جاري فحص الصفحة...');">🔄 تحديث الفحص</button>
+            <button class="idm-btn idm-btn-primary" onclick="closeModal('siteResourcesModal'); triggerDownloadSiteZip();">🗜 تنزيل الموقع كـ ZIP</button>
+            <button class="idm-btn" onclick="closeModal('siteResourcesModal')">إلغاء</button>
+        </div>
+    </div>
+</div>
+<div class="idm-modal-overlay" id="resourceDotsModal" onclick="if(event.target===this) closeModal('resourceDotsModal')"><div class="ctx-menu-card" id="resourceDotsCard"></div></div>
+
+<!-- Browser Extra Modals -->
+<div class="idm-modal-overlay" id="readerModeModal"><div class="idm-dialog" style="max-width:620px; height:86vh;"><div class="idm-dialog-header"><span>📖 وضع القارئ</span><button class="idm-win-btn" onclick="closeModal('readerModeModal')">✕</button></div><div class="idm-dialog-body" style="gap:10px; flex:1; max-height:none;"><div style="display:flex; gap:6px; align-items:center;"><button class="idm-sm-btn" onclick="adjustReaderFont(2)">تكبير الخط</button><button class="idm-sm-btn" onclick="adjustReaderFont(-2)">تصغير الخط</button><button class="idm-sm-btn" onclick="AndroidBridge.readTextAloud(document.getElementById('readerContentBox').innerText)">🔊 قراءة بصوت</button></div><h3 id="readerTitleBox" style="font-size:17px; line-height:1.5;"></h3><div id="readerContentBox" style="font-size:15px; line-height:1.85; user-select:text; -webkit-user-select:text; white-space:pre-wrap;"></div></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('readerModeModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="passwordManagerModal"><div class="idm-dialog" style="max-width:460px;"><div class="idm-dialog-header"><span>🔑 مدير كلمات المرور</span><button class="idm-win-btn" onclick="closeModal('passwordManagerModal')">✕</button></div><div class="idm-dialog-body"><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;"><input type="text" id="pmHostInput" placeholder="الموقع (example.com)" class="idm-classic-input" style="direction:ltr;"><input type="text" id="pmUserInput" placeholder="اسم المستخدم" class="idm-classic-input" style="direction:ltr;"></div><div style="display:flex; gap:6px;"><input type="password" id="pmPassInput" placeholder="كلمة المرور" class="idm-classic-input" style="direction:ltr; flex:1;"><button class="idm-btn idm-btn-primary" onclick="savePasswordEntry()">+ حفظ</button></div><div id="passwordManagerList" style="display:flex; flex-direction:column; gap:6px; max-height:42vh; overflow-y:auto;"></div></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('passwordManagerModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="importCookiesModal"><div class="idm-dialog" style="max-width:460px;"><div class="idm-dialog-header"><span>🍪 استيراد ملفات الارتباط (Cookies)</span><button class="idm-win-btn" onclick="closeModal('importCookiesModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-form-group"><label>الرابط المستهدف:</label><input type="url" id="importCookiesUrl" style="direction:ltr;"></div><div class="idm-form-group"><label>الصق الكوكيز (JSON أو name=value; name2=value2):</label><textarea id="importCookiesText" rows="6" placeholder='name=value; session=12345' style="direction:ltr;"></textarea></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-success" onclick="applyImportedCookies()">✔ استيراد</button><button class="idm-btn" onclick="closeModal('importCookiesModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="clearBrowsingDataModal"><div class="idm-dialog" style="max-width:380px;"><div class="idm-dialog-header"><span>🧹 محو بيانات التصفح</span><button class="idm-win-btn" onclick="closeModal('clearBrowsingDataModal')">✕</button></div><div class="idm-dialog-body"><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="clrHistCheck" checked><span>سجل التصفح</span></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="clrCookiesCheck" checked><span>ملفات تعريف الارتباط (الكوكيز)</span></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="clrCacheCheck" checked><span>ذاكرة التخزين المؤقت</span></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="clrFormsCheck"><span>بيانات النماذج</span></label><label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="clrIncogCheck" checked><span>بيانات التصفح المخفي</span></label></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-danger" onclick="executeClearBrowsingData()">🗑 مسح المحدد</button><button class="idm-btn" onclick="closeModal('clearBrowsingDataModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="adblockManagerModal"><div class="idm-dialog" style="max-width:460px;"><div class="idm-dialog-header"><span>🛡 إدارة نطاقات وفلاتر مانع الإعلانات</span><button class="idm-win-btn" onclick="closeModal('adblockManagerModal')">✕</button></div><div class="idm-dialog-body"><div style="display:flex; gap:6px;"><input type="text" id="newAdFilterInput" placeholder="مثال: bad-ads.com أو /popup/" class="idm-classic-input" style="direction:ltr; flex:1;"><button class="idm-btn idm-btn-primary" onclick="addCustomAdFilter()">+ إضافة</button></div><div id="customAdFiltersList" style="display:flex; flex-direction:column; gap:5px; max-height:40vh; overflow-y:auto;"></div></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('adblockManagerModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="siteSettingsModal"><div class="idm-dialog" style="max-width:460px;"><div class="idm-dialog-header"><span>⚙ قائمة إعدادات المواقع</span><button class="idm-win-btn" onclick="closeModal('siteSettingsModal')">✕</button></div><div class="idm-dialog-body"><div id="siteSettingsListBox" style="display:flex; flex-direction:column; gap:7px; max-height:50vh; overflow-y:auto;"></div></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('siteSettingsModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="userscriptsModal"><div class="idm-dialog" style="max-width:480px;"><div class="idm-dialog-header"><span>📜 السكربتات المخصصة</span><button class="idm-win-btn" onclick="closeModal('userscriptsModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-form-group"><label>اسم السكربت والنطاق المستهدف (* للجميع):</label><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;"><input type="text" id="usNameInput" placeholder="اسم السكربت"><input type="text" id="usMatchInput" placeholder="* أو example.com" value="*" style="direction:ltr;"></div></div><div class="idm-form-group"><label>كود جافا سكربت:</label><textarea id="usCodeInput" rows="4" placeholder="console.log('userscript active');" style="direction:ltr; font-family:monospace;"></textarea></div><button class="idm-btn idm-btn-primary" onclick="addUserscriptItem()">+ حفظ وتفعيل السكربت</button><div id="userscriptsListBox" style="display:flex; flex-direction:column; gap:6px; max-height:32vh; overflow-y:auto;"></div></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('userscriptsModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="sourceCodeModal"><div class="idm-dialog"><div class="idm-dialog-header"><span id="sourceCodeModalTitle">📄 السورس كود للموقع</span><button class="idm-win-btn" onclick="closeModal('sourceCodeModal')">✕</button></div><div class="idm-dialog-body" style="padding:10px;"><div id="sourceCodeViewer" class="code-viewer-box"></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" onclick="copyPageSourceCode()">📋 نسخ الكود</button><button class="idm-btn idm-btn-success" onclick="savePageSourceCodeFile()">💾 حفظ كملف HTML</button><button class="idm-btn" onclick="closeModal('sourceCodeModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="editHtmlModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>📝 تعديل كود HTML</span><button class="idm-win-btn" onclick="closeModal('editHtmlModal')">✕</button></div><div class="idm-dialog-body" style="padding:10px;"><textarea id="editHtmlTextarea" rows="15" style="direction:ltr; text-align:left; font-family:monospace; font-size:11.5px; padding:8px; width:100%; border:1px solid var(--idm-border); border-radius:6px; background:var(--idm-window-bg); color:var(--idm-text); user-select:text; -webkit-user-select:text;"></textarea></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-success" onclick="applyEditedHtmlChanges()">✔ تطبيق التعديلات</button><button class="idm-btn idm-btn-primary" onclick="saveEditedHtmlFile()">💾 حفظ كملف HTML</button><button class="idm-btn" onclick="closeModal('editHtmlModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="cookiesModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>🍪 عرض ملفات الارتباط (الكوكيز)</span><button class="idm-win-btn" onclick="closeModal('cookiesModal')">✕</button></div><div class="idm-dialog-body"><div id="cookiesUrlDisplay" style="font-size:11px; color:var(--idm-primary); direction:ltr; word-break:break-all;"></div><div id="cookiesListBox" style="display:flex; flex-direction:column; gap:6px; max-height:48vh; overflow-y:auto;"></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" onclick="copyAllCookiesText()">📋 نسخ الكل</button><button class="idm-btn" onclick="closeModal('cookiesModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="contextMenuModal" onclick="if(event.target===this) closeModal('contextMenuModal')"><div class="ctx-menu-card" id="contextMenuCard"></div></div>
+<div class="idm-modal-overlay" id="imagePreviewModal" onclick="if(event.target===this) closeModal('imagePreviewModal')"><div class="idm-dialog" style="max-width:92vw;"><div class="idm-dialog-header"><span>🖼 معاينة الصورة</span><button class="idm-win-btn" onclick="closeModal('imagePreviewModal')">✕</button></div><div class="idm-dialog-body" style="align-items:center; padding:10px;"><img id="previewModalImg" src="" style="max-width:100%; max-height:60vh; border-radius:6px; object-fit:contain;"></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-success" id="previewModalDlBtn">⬇ تنزيل الصورة</button><button class="idm-btn" onclick="closeModal('imagePreviewModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="refreshLinkModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>تجديد الرابط المعطل</span><button class="idm-win-btn" onclick="closeModal('refreshLinkModal')">✕</button></div><div class="idm-dialog-body"><div style="background:var(--idm-surface); padding:10px; border:1px solid var(--idm-border); border-radius:6px;"><div><strong>الملف:</strong> <span id="refreshTargetName">--</span></div><div style="margin-top:4px;"><strong>التقدم:</strong> <span id="refreshTargetProg" style="color:var(--idm-success); font-weight:bold;">0%</span></div><div style="margin-top:4px; font-size:11px; color:var(--idm-text-muted); word-break:break-all; direction:ltr;" id="refreshTargetOldUrl">--</div></div><div class="idm-form-group"><label>تجديد عبر الحافظة:</label><div style="display:flex; gap:6px;"><input type="url" id="refreshNewUrlInput" placeholder="https://..." style="direction:ltr; flex:1;"><button class="idm-btn" onclick="pasteToRefreshInput()">لصق</button></div></div><button class="idm-btn idm-btn-success" onclick="applyRefreshedClipboardUrl()">🔄 تجديد الرابط والمواصلة</button><button class="idm-btn idm-btn-primary" onclick="startRefreshViaBrowser()">🌐 الانتقال للموقع لتجديد الرابط</button></div><div class="idm-dialog-footer"><button class="idm-btn" onclick="closeModal('refreshLinkModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="progressModal"><div class="idm-dialog idm-progress-dialog"><div class="idm-dialog-header"><div style="display:flex; align-items:center; gap:6px; overflow:hidden;"><svg viewBox="0 0 24 24" width="16" height="16" fill="#4ade80" style="flex-shrink:0;"><polygon points="6 4 20 12 6 20 6 4"/></svg><span id="progTaskName" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">MDM</span></div><button class="idm-win-btn" onclick="closeModal('progressModal')">✕</button></div><div class="idm-classic-tabs"><button class="idm-classic-tab-btn active" onclick="switchProgressTab(this, 'tabProgStatus')">حالة التحميل</button><button class="idm-classic-tab-btn" onclick="switchProgressTab(this, 'tabProgSpeed')">محدد السرعة</button></div><div class="idm-classic-tab-pane active" id="tabProgStatus"><div class="idm-status-box"><div class="status-url-line" id="progUrlLine">https://...</div><div class="status-data-grid"><span class="lbl">الحالة</span><span class="val status-blue" id="progStatusVal">جاري الاستقبال...</span><span class="lbl">الحجم</span><span class="val" id="progTotalSizeVal">0 MB</span><span class="lbl">المحمل</span><span class="val" id="progDownloadedVal">0 MB</span><span class="lbl">السرعة</span><span class="val" id="progRateVal">0 KB/sec</span><span class="lbl">المتبقي</span><span class="val" id="progTimeVal">--</span><span class="lbl">الاستئناف</span><span class="val">مدعوم</span></div></div><div class="idm-green-progress-bar"><div class="idm-green-fill" id="progMainFill"></div></div><div class="idm-action-btns-row"><button class="idm-classic-btn" id="progRefreshBtn" onclick="openRefreshForActiveModal()">🔄 تجديد الرابط</button><button class="idm-classic-btn" id="progDetailsBtn" onclick="toggleDetailsPanel()">إخفاء التفاصيل</button><button class="idm-classic-btn" id="progResumeBtn" onclick="resumeActiveProgressDownload()">استئناف</button><button class="idm-classic-btn" id="progPauseBtn" onclick="pauseActiveProgressDownload()">إيقاف مؤقت</button><button class="idm-classic-btn" onclick="closeModal('progressModal')">إخفاء المحرر</button></div><div class="idm-connection-details-panel" id="idmConnDetailsPanel"><div class="idm-multi-stream-track" id="progStreamTrack"></div><div class="idm-connections-table-box"><table class="idm-conn-table"><thead><tr><th style="width:32px;">#</th><th style="width:100px;">المكتسب</th><th>الحالة</th></tr></thead><tbody id="progConnectionsTableBody"></tbody></table></div></div></div><div class="idm-classic-tab-pane" id="tabProgSpeed"><div style="background:var(--idm-window-bg); border:1px solid var(--idm-border); padding:12px; display:flex; flex-direction:column; gap:10px; border-radius:4px;"><label style="display:flex; align-items:center; gap:8px; font-weight:600;"><input type="checkbox" id="progLimitCheck" onchange="IDM_STATE.settings.speedLimiterEnabled = this.checked; saveStateToStorage();"><span>تفعيل محدد السرعة</span></label><div style="display:flex; align-items:center; gap:8px;"><span>الحد الأقصى:</span><input type="number" id="progLimitInput" value="500" style="width:90px; padding:5px;" oninput="IDM_STATE.settings.speedLimitKB = parseInt(this.value) || 500; saveStateToStorage();"><span>ك.ب/ث</span></div></div></div></div></div>
+<div class="idm-modal-overlay" id="confirmModal"><div class="idm-dialog" style="max-width: 360px;"><div class="idm-dialog-header"><span id="confirmModalTitle">تأكيد</span><button class="idm-win-btn" onclick="closeModal('confirmModal')">✕</button></div><div class="idm-dialog-body"><p id="confirmModalMsg" style="font-size:13px; line-height:1.6;"></p></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-danger" id="confirmModalOkBtn">تأكيد</button><button class="idm-btn" onclick="closeModal('confirmModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="grabberModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>معالج ملتقط المواقع</span><button class="idm-win-btn" onclick="closeModal('grabberModal')">✕</button></div><div class="idm-dialog-body"><div class="grabber-step" id="grabberStep1" style="display:flex; flex-direction:column; gap:10px;"><h4>الخطوة 1: اسم المشروع وعنوان البداية</h4><div class="idm-form-group"><label>اسم المشروع:</label><input type="text" id="grabberProjName" value="مشروع_موقع_جديد"></div><div class="idm-form-group"><label>رابط البداية:</label><input type="url" id="grabberUrlInput" value="https://example.com" style="direction:ltr;"></div></div><div class="grabber-step" id="grabberStep2" style="display:none; flex-direction:column; gap:10px;"><h4>الخطوة 2: مجلد الحفظ</h4><div class="idm-form-group"><label>مجلد الحفظ:</label><input type="text" value="/storage/emulated/0/Download/MDM/" style="direction:ltr;"></div></div><div class="grabber-step" id="grabberStep3" style="display:none; flex-direction:column; gap:10px;"><h4>الخطوة 3: عمق الاستكشاف</h4><div class="idm-form-group"><label>عمق الروابط:</label><select><option>مستوى 1</option><option selected>مستوى 2</option></select></div></div><div class="grabber-step" id="grabberStep4" style="display:none; flex-direction:column; gap:10px;"><h4>الخطوة 4: أنواع الملفات</h4><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" checked> <span>جميع الملفات</span></label></div></div><div class="idm-dialog-footer"><button class="idm-btn" id="grabberPrevBtn" onclick="prevGrabberStep()" disabled>&lt; السابق</button><button class="idm-btn idm-btn-primary" id="grabberNextBtn" onclick="nextGrabberStep()">التالي &gt;</button><button class="idm-btn" onclick="closeModal('grabberModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="schedulerModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>المجدول وقوائم الانتظار</span><button class="idm-win-btn" onclick="closeModal('schedulerModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-tabs"><button class="idm-tab-btn active" onclick="switchDialogTab(this, 'schedTabSchedule')">الجدولة</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'schedTabQueue')">الطابور</button></div><div class="idm-tab-content active" id="schedTabSchedule"><label style="display:flex; align-items:center; gap:8px; font-weight:bold;"><input type="checkbox" id="schedEnabledCheck"><span>تفعيل الجدولة التلقائية</span></label><div class="idm-form-group"><label>بدء التنزيل:</label><input type="time" id="schedStartTime" value="02:00"></div><div class="idm-form-group"><label>إيقاف التنزيل:</label><input type="time" id="schedStopTime" value="06:00"></div></div><div class="idm-tab-content" id="schedTabQueue"><div class="idm-form-group"><label>أقصى عدد متزامن:</label><select id="schedMaxParallel"><option value="1">1</option><option value="2">2</option><option value="4">4</option><option value="8">8</option></select></div></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" onclick="saveSchedulerSettings()">تطبيق وحفظ</button><button class="idm-btn" onclick="closeModal('schedulerModal')">إغلاق</button></div></div></div>
+<div class="idm-modal-overlay" id="optionsModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>خيارات البرنامج والإعدادات</span><button class="idm-win-btn" onclick="closeModal('optionsModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-tabs"><button class="idm-tab-btn active" onclick="switchDialogTab(this, 'optTabGeneral')">عام</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'optTabTheme')">🎨 الثيم والخلفية</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'optTabConn')">الاتصال</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'optTabSave')">الحفظ</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'optTabTypes')">الامتدادات</button></div><div class="idm-tab-content active" id="optTabGeneral"><div class="idm-switch-row" style="padding:6px 0; border-bottom:1px solid var(--idm-border);"><span>الاستئناف التلقائي فور الوصول للإنترنت</span><label class="idm-switch"><input type="checkbox" id="optAutoResumeSwitch" onchange="setAutoResumeEnabled(this.checked)"><span class="idm-slider"></span></label></div><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="optClipCheck"><span>مراقبة الحافظة والتقاط الروابط</span></label><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="optSoundCheck"><span>صوت التنبيه عند الاكتمال</span></label><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="optCompleteDialogCheck"><span>عرض نافذة اكتمال التنزيل</span></label></div><div class="idm-tab-content" id="optTabTheme"><div style="font-weight:700; font-size:12px;">اختر ثيم البرنامج:</div><div class="theme-grid"><div class="theme-card" data-t="light" onclick="setAppTheme('light')"><span class="theme-swatch" style="background:#1d4ed8;"></span><span>فاتح كلاسيكي</span></div><div class="theme-card" data-t="dark" onclick="setAppTheme('dark')"><span class="theme-swatch" style="background:#0f172a;"></span><span>ليلي داكن</span></div><div class="theme-card" data-t="emerald" onclick="setAppTheme('emerald')"><span class="theme-swatch" style="background:#10b981;"></span><span>أخضر زمردي</span></div><div class="theme-card" data-t="purple" onclick="setAppTheme('purple')"><span class="theme-swatch" style="background:#a855f7;"></span><span>بنفسجي ملكي</span></div><div class="theme-card" data-t="amber" onclick="setAppTheme('amber')"><span class="theme-swatch" style="background:#e8a87c;"></span><span>ذهبي ADM</span></div><div class="theme-card" data-t="crimson" onclick="setAppTheme('crimson')"><span class="theme-swatch" style="background:#f43f5e;"></span><span>أحمر ياقوتي</span></div></div><div style="height:1px; background:var(--idm-border); margin:4px 0;"></div><div style="font-weight:700; font-size:12px;">خلفية من الهاتف (صورة / GIF متحرك / فيديو):</div><input type="file" id="bgImageInput" accept="image/*,video/*" style="display:none;" onchange="handleBgMediaUpload(event)"><div style="display:flex; gap:8px; flex-wrap:wrap;"><button class="idm-btn idm-btn-primary" style="flex:1;" onclick="document.getElementById('bgImageInput').click()">🖼 اختيار صورة / GIF / فيديو</button><button class="idm-btn idm-btn-danger" onclick="clearCustomBgMedia()">🗑 إزالة</button></div><div class="idm-form-group"><label>تعتيم الخلفية لوضوح النصوص:</label><select id="optBgDimSelect" onchange="setBgDimOpacity(this.value)"><option value="0.25">خفيف (25%)</option><option value="0.45">متوسط (45%)</option><option value="0.65">داكن (65%)</option><option value="0.85">قوي (85%)</option></select></div></div><div class="idm-tab-content" id="optTabConn"><div class="idm-form-group"><label>أقصى عدد للاتصالات:</label><select id="optMaxConn"><option value="1">1</option><option value="4">4</option><option value="8">8</option><option value="16">16</option><option value="32">32</option><option value="64">64 (سرعة قصوى 64X)</option></select></div><label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" id="optSpeedLimitCheck"><span>تفعيل محدد السرعة</span></label><div class="idm-form-group"><label>الحد الأقصى (ك.ب/ث):</label><input type="number" id="optSpeedLimitVal" value="500"></div></div><div class="idm-tab-content" id="optTabSave"><div class="idm-form-group"><label>المسار الافتراضي:</label><input type="text" id="optSavePath" style="direction:ltr;"></div></div><div class="idm-tab-content" id="optTabTypes"><div class="idm-form-group"><label>الامتدادات:</label><textarea id="optFileTypes" rows="4" style="direction:ltr;"></textarea></div></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" onclick="saveOptions()">حفظ التغييرات</button><button class="idm-btn" onclick="closeModal('optionsModal')">إلغاء</button></div></div></div>
+<div class="idm-modal-overlay" id="privacyPolicyModal"><div class="idm-dialog" style="max-width:480px;"><div class="idm-dialog-header"><span>🔒 الخصوصية وسياسة الاستخدام</span><button class="idm-win-btn" onclick="closeModal('privacyPolicyModal')">✕</button></div><div class="idm-dialog-body"><div class="privacy-policy-content"><div class="privacy-policy-section"><h4>1. خصوصية البيانات والتخزين المحلي</h4><p>يحترم تطبيق <strong>Mobile Download Manager</strong> خصوصيتك. يتم حفظ تنزيلاتك وسجل التصفح والمفضلة محلياً على جهازك فقط، ولا يقوم المطور بجمعها أو رفعها إلى خوادم خاصة به.</p></div><div class="privacy-policy-section"><h4>2. الإعلانات (Unity Ads)</h4><p>يستخدم التطبيق خدمة إعلانات <strong>Unity Ads</strong> لعرض الإعلانات. قد تقوم مكتبة Unity Ads بجمع ومشاركة بعض البيانات تلقائياً مثل معرّف الإعلان للجهاز (Advertising ID)، الموقع التقريبي (عبر عنوان IP)، ومعلومات التفاعل مع الإعلانات لتحسين جودة الإعلانات ومنع الاحتيال، وذلك وفق <a href="https://unity.com/legal/privacy-policy" style="color:var(--idm-primary);font-weight:bold;">سياسة خصوصية Unity</a>.</p></div><div class="privacy-policy-section"><h4>3. الصلاحيات والأدوات</h4><p>صلاحية الإشعارات اختيارية وتُستخدم فقط لعرض تقدم التنزيلات، ولا يطلب التطبيق صلاحية الكاميرا أو الميكروفون أو الموقع الجغرافي أو الظهور فوق التطبيقات حفاظاً على خصوصيتك. تطبيقنا أداة متصفح ومدير تنزيلات ومشغل وسائط ولا يوفر أي محتوى أو قنوات أو ملفات محمية بحقوق النشر، والمستخدم مسؤول عن الروابط التي يفتحها.</p></div><div class="privacy-policy-section"><h4>4. التواصل</h4><p><a href="mailto:husseindeyaa7609@gmail.com" onclick="openSupportEmail('husseindeyaa7609@gmail.com'); return false;" style="color:var(--idm-primary); font-weight:bold; direction:ltr; display:inline-block;">husseindeyaa7609@gmail.com</a></p></div></div></div><div class="idm-dialog-footer" style="justify-content:center;"><button class="idm-btn idm-btn-primary" onclick="closeModal('privacyPolicyModal')">فهمت / موافق</button></div></div></div>
+<div class="idm-modal-overlay" id="torrentModal"><div class="idm-dialog"><div class="idm-dialog-header"><span>تنزيل تورنت (Torrent &amp; Magnet)</span><button class="idm-win-btn" onclick="closeModal('torrentModal')">✕</button></div><div class="idm-dialog-body"><div class="idm-dialog-tabs"><button class="idm-tab-btn active" onclick="switchDialogTab(this, 'tabTorrentFile')">📁 استيراد من الهاتف</button><button class="idm-tab-btn" onclick="switchDialogTab(this, 'tabTorrentMagnet')">🧲 رابط Magnet</button></div><div class="idm-tab-content active" id="tabTorrentFile"><div class="torrent-drop-zone" onclick="document.getElementById('torrentFileInput').click()"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="#0284c7" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><p style="margin:8px 0 4px; font-weight:600;">انقر لاستيراد ملف تورنت (.torrent)</p><input type="file" id="torrentFileInput" accept="*/*" style="display:none;" onchange="handleTorrentFileInput(event)"></div></div><div class="idm-tab-content" id="tabTorrentMagnet"><div class="idm-form-group"><label>الصق رابط Magnet:</label><input type="url" id="torrentMagnetInput" placeholder="magnet:?xt=urn:btih:..." style="direction:ltr;" oninput="handleMagnetLinkInput()"></div></div><div class="torrent-meta-card" id="torrentMetaPreview" style="display:none; margin-top:10px; padding:12px; background:var(--idm-surface-alt); border-radius:6px; border:1px solid var(--idm-border);"><div style="font-weight:bold; color:var(--idm-primary); font-size:13px; margin-bottom:6px;" id="torrentPrevName">اسم الملف</div><div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:11px;"><div><strong>الحجم:</strong> <span id="torrentPrevSize">--</span></div><div><strong>الملفات:</strong> <span id="torrentPrevFiles">--</span></div><div><strong>المصدر:</strong> <span id="torrentPrevPeers" style="color:var(--idm-success);">--</span></div><div><strong>المسار:</strong> <span style="direction:ltr;">Download/MDM/</span></div></div></div></div><div class="idm-dialog-footer"><button class="idm-btn idm-btn-primary" id="btnStartTorrent" onclick="confirmStartTorrentDownload()" disabled>⚡ بدء تنزيل التورنت</button><button class="idm-btn" onclick="closeModal('torrentModal')">إلغاء</button></div></div></div>
+
+<!-- INTERNAL BROWSER WITH REDESIGNED CATEGORIZED ARABIC SIDEBAR -->
+<div class="idm-browser-overlay" id="idmBrowserOverlay">
+    <div class="browser-top-stack" id="browserTopStack">
+        <div class="browser-navbar" id="browserNavbar">
+            <button class="browser-btn" onclick="toggleBrowserSidebar()" title="القائمة الجانبية"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+            <button class="browser-btn" onclick="closeInternalBrowser()" title="العودة للصفحة الرئيسية"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></button>
+            <div class="browser-nav-actions"><button class="browser-btn" onclick="browserGoBack()" title="للخلف"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button><button class="browser-btn" onclick="browserGoForward()" title="للأمام"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button><button class="browser-btn" onclick="browserReload()" title="تحديث"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></button></div>
+            <div class="browser-url-bar"><span class="browser-incognito-pill" id="browserIncognitoPill">🕵️ مخفي</span><input type="text" id="browserUrlInput" placeholder="ابحث في Google أو أدخل رابطاً..." onkeydown="if(event.key === 'Enter') navigateBrowser();"></div>
+            <button class="browser-sniffer-top-btn" id="browserSnifferTopBtn" onclick="openSiteResourcesModal()">📦 <span class="sniff-label">الملتقط</span> (<span id="browserSniffCount">0</span>)</button>
+        </div>
+        <div class="browser-page-progress-track"><div class="browser-page-progress-fill" id="browserPageProgressFill"></div></div>
+        <div class="browser-refresh-banner" id="browserRefreshBanner"><span id="browserRefreshText">🔄 وضع تجديد الرابط نشط</span><button class="idm-sm-btn" onclick="cancelRefreshMode()">إلغاء</button></div>
+        <div class="browser-find-bar" id="browserFindBar">
+            <input type="text" id="browserFindInput" placeholder="البحث في الصفحة..." oninput="runFindInPage(this.value)">
+            <button class="idm-sm-btn" onclick="AndroidBridge.findNextInPage(false)">▲</button>
+            <button class="idm-sm-btn" onclick="AndroidBridge.findNextInPage(true)">▼</button>
+            <button class="idm-sm-btn" onclick="closeFindInPage()">✕</button>
+        </div>
+        <div class="browser-bookmarks-bar"><span class="bookmark-chip" onclick="goBrowserHome()">🏠 Google</span><span class="bookmark-chip" style="background:#fef3c7; color:#92400e; border-color:#fcd34d;" onclick="addCurrentPageToBookmarks()">⭐ حفظ بالمفضلة</span><span class="bookmark-chip" onclick="navigateBrowser('https://archive.org')">📦 Archive.org</span><span class="bookmark-chip" style="background:#dcfce7; color:#166534; border-color:#86efac;" onclick="openBrowserCurrentUrlInEditor()">⬇ تنزيل الرابط</span></div>
+    </div>
+
+    <div class="browser-sidebar-overlay" id="browserSidebarOverlay" onclick="toggleBrowserSidebar(false)"></div>
+    <aside class="browser-sidebar" id="browserSidebar">
+        <div class="adm-sidebar-topbar"><span style="display:flex;align-items:center;gap:8px;"><img id="browserSidebarAppLogo" src="" alt="" style="width:22px;height:22px;border-radius:6px;object-fit:cover;display:none;"><span>قائمة المتصفح</span></span><button class="adm-close-x" onclick="toggleBrowserSidebar(false)">✕</button></div>
+        <div class="adm-top-iconstrip">
+            <button class="adm-icon-mini" title="للأمام" onclick="toggleBrowserSidebar(false); browserGoForward();">→</button>
+            <button class="adm-icon-mini" title="للخلف" onclick="toggleBrowserSidebar(false); browserGoBack();">←</button>
+            <button class="adm-icon-mini" title="تحديث" onclick="toggleBrowserSidebar(false); browserReload();">↻</button>
+            <button class="adm-icon-mini" title="حفظ بالمفضلة" onclick="addCurrentPageToBookmarks();">☆</button>
+            <button class="adm-icon-mini" title="مشغل IPTV" onclick="toggleBrowserSidebar(false, true); openIptvPlayerModal();">📺</button>
+            <button class="adm-icon-mini" title="الإعدادات" onclick="toggleBrowserSidebar(false, true); openOptionsDialog();">⚙</button>
+        </div>
+        <div class="adm-net-pill online" id="browserNetStatusBanner"><span>متصل بالانترنت</span></div>
+        <div class="adm-sidebar-scroll" id="browserSidebarScroll">
+            <div class="adm-quick-grid">
+                <button class="adm-quick-btn iptv" onclick="toggleBrowserSidebar(false, true); openIptvPlayerModal();">📺 مشغل IPTV</button>
+                <button class="adm-quick-btn" onclick="toggleBrowserSidebar(false); closeInternalBrowser();">☁️ مدير التنزيلات</button>
+            </div>
+            <div class="adm-group" id="grpPermissions">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpPermissions')">
+                    <span>🔐 الصلاحيات <span style="color:#ef4444; font-weight:800;">(مهم)</span></span>
+                    <span class="adm-group-arrow">^</span>
+                </div>
+                <div class="adm-group-body" id="browserPermissionsList"></div>
+            </div>
+            <div class="adm-group collapsed" id="grpBookmarks">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpBookmarks')"><span>⭐ المفضلة والصفحات المحفوظة (<span id="bookmarksCountBadge">0</span>)</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-row" onclick="addCurrentPageToBookmarks()"><span class="adm-row-label">🌟 إضافة الصفحة الحالية للمفضلة</span></div>
+                    <div class="adm-row" onclick="addCurrentPageToShortcuts()"><span class="adm-row-label">⚡ إضافة إلى الاختصارات السريعة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); saveCurrentPageOfflineInEditor();"><span class="adm-row-label">📥 حفظ الصفحة للقراءة بدون نت</span></div>
+                    <div class="adm-subbar"><span>الإشارات المرجعية</span><button class="adm-danger-link" onclick="clearAllBrowserBookmarks()">حذف المفضلة</button></div>
+                    <div id="browserBookmarksList"></div>
+                    <div class="adm-subbar"><span>المواقع والاختصارات</span></div>
+                    <div id="browserShortcutsList"></div>
+                    <div class="adm-subbar"><span>الصفحات المحفوظة (بدون نت)</span><button class="adm-danger-link" onclick="clearAllOfflinePages()">حذف الكل</button></div>
+                    <div id="browserOfflineList"></div>
+                </div>
+            </div>
+            <div class="adm-group collapsed" id="grpPrivacy">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpPrivacy')"><span>🛡 الخصوصية والأمان والحماية</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-row" onclick="document.getElementById('browserAdBlockSwitch').click()">
+                        <span class="adm-row-label">🚫 منع الإعلانات <span id="adBlockStateBadge" style="font-size:10px;color:#4ade80;">(مفعل)</span> <span style="background:#dc2626;color:#fff;padding:1px 6px;border-radius:10px;font-size:10px;" id="adsBlockedCounter">0</span></span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserAdBlockSwitch" onchange="setAdBlockerEnabled(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="document.getElementById('browserDisableSiteAdblockSwitch').click()">
+                        <span class="adm-row-label">⏸ تعطيل مانع الإعلانات على هذا الموقع</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserDisableSiteAdblockSwitch" onchange="toggleDisableAdblockForCurrentSite(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openAdblockManagerModal();"><span class="adm-row-label">🧱 إدارة نطاقات وفلاتر الحظر</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); showModal('clearBrowsingDataModal');"><span class="adm-row-label">🧹 محو بيانات التصفح</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openPasswordManagerModal();"><span class="adm-row-label">🔑 مدير كلمات المرور</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openViewCookiesModal();"><span class="adm-row-label">🍪 عرض ملفات الارتباط (الكوكيز)</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openImportCookiesModal();"><span class="adm-row-label">📥 استيراد ملفات الارتباط (الكوكيز)</span></div>
+                </div>
+            </div>
+            <div class="adm-group collapsed" id="grpMedia">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpMedia')"><span>📦 الملتقط والوسائط</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-row" onclick="document.getElementById('browserSnifferSwitch').click()">
+                        <span class="adm-row-label">📡 التقاط الصوت والفيديو والملفات</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserSnifferSwitch" onchange="setSnifferEnabled(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openSiteResourcesModal();"><span class="adm-row-label">📦 عرض الموارد الملتقطة في الصفحة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openIptvPlayerModal();"><span class="adm-row-label" style="color:#c084fc;">📺 فتح مشغل IPTV</span></div>
+                    <div class="adm-row" onclick="document.getElementById('browserBgPlaySwitch').click()">
+                        <span class="adm-row-label">🎧 التشغيل في الخلفية</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserBgPlaySwitch" onchange="setBackgroundPlayEnabled(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.forceVideoFullscreen();"><span class="adm-row-label">⛶ فرض ملء الشاشة للفيديو</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.enterPictureInPicture();"><span class="adm-row-label">🖼 وضع صورة داخل صورة</span></div>
+                    <div class="adm-row" onclick="toggleGamepad(); toggleBrowserSidebar(false);">
+                        <span class="adm-row-label">🎮 يد التحكم للألعاب (جوستك)</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserGamepadSwitch" onchange="setGamepadEnabled(this.checked); toggleBrowserSidebar(false);"><span class="adm-slider"></span></label></div>
+                    </div>
+                </div>
+            </div>
+            <div class="adm-group collapsed" id="grpView">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpView')"><span>📖 العرض والقراءة والترجمة</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-translate-card">
+                        <div class="adm-translate-row"><span>من:</span><select id="translateFromLang"><option value="auto" selected>تلقائي (جميع اللغات)</option><option value="en">الإنجليزية</option><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="es">الإسبانية</option><option value="de">الألمانية</option><option value="tr">التركية</option><option value="ru">الروسية</option><option value="zh-CN">الصينية</option><option value="ja">اليابانية</option><option value="ko">الكورية</option><option value="fa">الفارسية</option><option value="ur">الأردية</option><option value="it">الإيطالية</option><option value="pt">البرتغالية</option><option value="hi">الهندية</option></select></div>
+                        <div class="adm-translate-row"><span>إلى:</span><select id="translateToLang"><option value="ar" selected>العربية</option><option value="en">الإنجليزية</option><option value="fr">الفرنسية</option><option value="es">الإسبانية</option><option value="de">الألمانية</option><option value="tr">التركية</option><option value="ru">الروسية</option><option value="zh-CN">الصينية</option><option value="ja">اليابانية</option><option value="ko">الكورية</option><option value="fa">الفارسية</option><option value="ur">الأردية</option><option value="it">الإيطالية</option><option value="pt">البرتغالية</option><option value="hi">الهندية</option></select></div>
+                        <div style="display:flex; gap:6px;"><button class="adm-quick-btn accent" style="flex:1;" onclick="toggleBrowserSidebar(false); translateCurrentWebsite();">🌐 ترجمة الصفحة</button><button class="adm-quick-btn" onclick="toggleBrowserSidebar(false); revertTranslatedPage();">↺ الأصل</button></div>
+                    </div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); openFindInPageBar();"><span class="adm-row-label">🔍 البحث في الصفحة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openReaderMode();"><span class="adm-row-label">📖 وضع القارئ</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); toggleReadPageAloud();"><span class="adm-row-label">🗣 قراءة الصفحة بصوت عالٍ (<span id="ttsStatusSpan">تشغيل</span>)</span></div>
+                    <div class="adm-row" onclick="document.getElementById('browserPageDarkSwitch').click()">
+                        <span class="adm-row-label">🌙 الوضع الليلي للمواقع</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserPageDarkSwitch" onchange="setPageDarkModeEnabled(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="document.getElementById('browserDesktopSwitch').click()">
+                        <span class="adm-row-label">🖥 طلب موقع سطح مكتب</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserDesktopSwitch" onchange="setDesktopModeEnabled(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="document.getElementById('browserJsSwitch').click()">
+                        <span class="adm-row-label">⚡ تفعيل الجافا سكربت</span>
+                        <div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserJsSwitch" checked onchange="setJsEnabledState(this.checked)"><span class="adm-slider"></span></label></div>
+                    </div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.printCurrentPage();"><span class="adm-row-label">🖨 طباعة الصفحة / حفظ PDF</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.captureWebViewScreenshot();"><span class="adm-row-label">📸 التقاط لقطة شاشة</span></div>
+                </div>
+            </div>
+            <div class="adm-group collapsed" id="grpWebTools">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpWebTools')"><span>🛠 أدوات المطور والتعديل</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-row" onclick="document.getElementById('browserTouchEditSwitch').click()"><span class="adm-row-label">👆 اللمس والتعديل (فحص العنصر)</span><div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserTouchEditSwitch" onchange="setTouchEditEnabled(this.checked)"><span class="adm-slider"></span></label></div></div>
+                    <div class="adm-row" onclick="document.getElementById('browserEditTextSwitch').click()"><span class="adm-row-label">✏️ تعديل نصوص الصفحة</span><div class="adm-switch-wrap" onclick="event.stopPropagation()"><label class="adm-switch"><input type="checkbox" id="browserEditTextSwitch" onchange="setEditTextEnabled(this.checked)"><span class="adm-slider"></span></label></div></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openEditHtmlModal();"><span class="adm-row-label">📝 تعديل كود HTML مباشرة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); toggleHideElementMode();"><span class="adm-row-label">🪄 إخفاء عنصر باللمس</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); requestPageSourceCode();"><span class="adm-row-label">📄 إظهار مصدر الصفحة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); triggerDownloadSiteZip();"><span class="adm-row-label">🗜 تنزيل الموقع كاملاً (ZIP)</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openUserscriptsModal();"><span class="adm-row-label">📜 السكربتات المخصصة</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openSiteSettingsModal();"><span class="adm-row-label">🎛 قائمة إعدادات المواقع</span></div>
+                </div>
+            </div>
+            <div class="adm-group collapsed" id="grpHistory">
+                <div class="adm-group-header" onclick="toggleAdmGroup('grpHistory')"><span>🔗 المشاركة والسجل والإعدادات</span><span class="adm-group-arrow">^</span></div>
+                <div class="adm-group-body">
+                    <div class="adm-row" onclick="fallbackCopyText(currentBrowserUrl); showToastNotification('تم نسخ الرابط');"><span class="adm-row-label">📋 نسخ رابط الصفحة</span></div>
+                    <div class="adm-row" onclick="shareCurrentBrowserPage()"><span class="adm-row-label">📤 مشاركة الرابط</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.openInExternalBrowser(currentBrowserUrl);"><span class="adm-row-label">🌐 فتح في متصفح خارجي</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.openInExternalApp(currentBrowserUrl);"><span class="adm-row-label">📱 فتح في تطبيق خارجي</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false); AndroidBridge.createHomeShortcut(currentBrowserTitle || 'اختصار موقع', currentBrowserUrl);"><span class="adm-row-label">🏠 إضافة إلى الشاشة الرئيسية</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openBrowserCurrentUrlInEditor();"><span class="adm-row-label">⬇ تنزيل الرابط الحالي بالمحرر</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openOptionsDialog();"><span class="adm-row-label">⚙ الإعدادات</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); openAboutDialog();"><span class="adm-row-label">ℹ️ حول التطبيق</span></div>
+                    <div class="adm-row" onclick="toggleBrowserSidebar(false, true); showModal('privacyPolicyModal');"><span class="adm-row-label">🔒 سياسة الخصوصية</span></div>
+                    <div class="adm-subbar"><span>سجل التصفح والبحث</span><button class="adm-danger-link" onclick="clearAllBrowserHistory()">مسح السجل</button></div>
+                    <div id="browserHistoryList"></div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <div class="browser-viewport" id="browserViewport">
+        <iframe id="browserIframe" sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-downloads allow-presentation allow-pointer-lock" allow="autoplay; encrypted-media; cross-origin-isolated; gamepad; accelerometer; gyroscope" src="about:blank"></iframe>
+        <div class="browser-fallback-box" id="browserFallbackBox"><div style="font-size:28px;">🌐</div><strong>المتصفح الأصلي يعمل داخل التطبيق</strong></div>
+    </div>
+</div>
